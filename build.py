@@ -73,9 +73,13 @@ def configure() -> dict:
         raise ValueError("The project's button handler does not support GPIO16 / D0.")
     if button_type not in ("mechanical", "touch"):
         raise ValueError("button.type must be mechanical or touch.")
+    firmware_language = cfg.get("firmware", "language", fallback="ru").lower()
+    language_files = {"ru": "text_res-RUS.h", "en": "text_res-EN.h", "ua": "text_res-UA.h", "es": "text_res-ES.h"}
+    if firmware_language not in language_files:
+        raise ValueError("firmware.language must be ru, en, ua or es.")
     header = (
         "#pragma once\n// Generated from ../settings.ini by build.py.\n"
-        '#define LANG_FILE "text_res-RUS.h"\n'
+        f'#define LANG_FILE "{language_files[firmware_language]}"\n'
         f"#define WIDTH ({width}U)\n#define HEIGHT ({height}U)\n"
         f"#define LAMP_PIN ({led_pin})\n#define COLOR_ORDER ({order})\n"
         f"#define MATRIX_TYPE ({int(wiring == 'parallel')}U)\n"
@@ -124,7 +128,13 @@ def run_pio(args: list[str], log: Path, env: dict) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--configure-only", action="store_true")
+    parser.add_argument("--menu", action="store_true", help="Open the interactive settings wizard")
     options = parser.parse_args()
+    if options.menu:
+        sys.path.insert(0, str(ROOT))
+        from builder_menu import run_menu
+        if not run_menu(ROOT, pin_number):
+            return
     if os.name == "nt" and (ROOT / "project").is_dir() and len(str(ROOT)) > 80:
         raise RuntimeError("Path is too long for this GCC. Move the COMPLETE folder to a short path, e.g. E:\\FireLamp (root path max 80 characters).")
     settings = configure()
@@ -180,6 +190,9 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
+    except (EOFError, KeyboardInterrupt):
+        print("\nCancelled / Отменено.", flush=True)
+        sys.exit(130)
     except (ValueError, KeyError, configparser.Error, OSError, RuntimeError) as error:
         print(f"\nERROR: {error}", file=sys.stderr, flush=True)
         sys.exit(1)

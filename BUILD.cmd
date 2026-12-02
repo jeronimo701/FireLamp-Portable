@@ -1,6 +1,8 @@
 @echo off
 setlocal
 chcp 65001 >nul
+set "builder_args=%*"
+if "%~1"=="" set "builder_args=--menu"
 set "PYTHONIOENCODING=utf-8"
 set "PYTHONUTF8=1"
 if exist "%~dp0..\FireLamp_Portable_ESP8266\tools\python\python.exe" goto use_bundle
@@ -13,15 +15,15 @@ set "build_result=1"
 goto done
 :use_bundle
 set "PLATFORMIO_CORE_DIR=%~dp0..\FireLamp_Portable_ESP8266\tools\platformio"
-"%~dp0..\FireLamp_Portable_ESP8266\tools\python\python.exe" "%~dp0build.py" %*
+"%~dp0..\FireLamp_Portable_ESP8266\tools\python\python.exe" "%~dp0build.py" %builder_args%
 set "build_result=%errorlevel%"
 goto done
 :use_py
-py -3 "%~dp0build.py" %*
+py -3 "%~dp0build.py" %builder_args%
 set "build_result=%errorlevel%"
 goto done
 :use_python
-python "%~dp0build.py" %*
+python "%~dp0build.py" %builder_args%
 set "build_result=%errorlevel%"
 :done
 echo.

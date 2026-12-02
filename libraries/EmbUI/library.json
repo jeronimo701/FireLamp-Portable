@@ -1,0 +1,72 @@
+{
+    "name": "EmbUI",
+    "frameworks": "arduino",
+    "keywords": "embui, arduino",
+    "description": "Embeded Web UI framework for esp8266/esp32 IoT prototyping",
+    "url": "https://github.com/vortigont/EmbUI",
+    "authors": [
+        {
+            "name": "Anton Zolotarev",
+            "url": "https://github.com/anton-zolotarev"
+        },
+        {
+            "name": "Dmytro Korniienko",
+            "url": "https://github.com/DmytroKorniienko"
+        },
+        {
+            "name": "Emil Muratov",
+            "url": "https://github.com/vortigont",
+            "email": "gpm@hotplug.ru",
+            "maintainer": true
+        }
+    ],
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/vortigont/EmbUI.git"
+    },
+    "platforms": ["espressif8266", "espressif32"],
+    "version": "2.6.3",
+    "dependencies":
+    [
+        {"owner": "bblanchon",
+         "name": "ArduinoJson",
+         "version": "^6.21.0"},
+        {"owner": "bblanchon",
+         "name": "ArduinoStreamUtils",
+         "version": "https://github.com/bblanchon/ArduinoStreamUtils"},
+        {"name": "AsyncWebServerMod",
+         "version": "https://github.com/vortigont/ESPAsyncWebServer#hotfixes"},
+        {"owner": "marvinroger",
+         "name": "AsyncMqttClient",
+         "version": "*"},
+        {"owner": "arkhipenko",
+         "name": "TaskScheduler",
+         "version": "*"},
+        {"owner": "vortigont",
+         "name": "LinkedList",
+         "version": "https://github.com/vortigont/LinkedList"},
+        {"owner": "vortigont",
+         "name": "FTPClientServer",
+         "version": "https://github.com/vortigont/FTPClientServer#feat"},
+        {"owner": "vortigont",
+         "name": "esp32-flashz",
+         "version": "^1.1.2",
+         "platforms": ["espressif32"]}
+    ],
+    "build": {
+        "srcDir": "EmbUI",
+	"libLDFMode": "deep",
+	"libCompatMode": "strict"
+    },
+    "examples": [
+        {
+            "name": "Generic UI",
+            "base": "examples/01_generic"
+        },
+        {
+            "name": "Sensors display UI",
+            "base": "examples/02_sensors"
+        }
+    ]
+}

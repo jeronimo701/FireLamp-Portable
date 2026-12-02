@@ -1,0 +1,98 @@
+{
+  "ArduinoJson": {
+    "type": "library",
+    "name": "ArduinoJson",
+    "version": "6.21.6",
+    "spec": {
+      "owner": "bblanchon",
+      "id": 64,
+      "name": "ArduinoJson",
+      "requirements": null,
+      "uri": null
+    }
+  },
+  "ArduinoStreamUtils": {
+    "commit": "4e7475c071af794f19e3d6f8bfc437041e496736"
+  },
+  "AsyncMqttClient": {
+    "type": "library",
+    "name": "AsyncMqttClient",
+    "version": "0.9.0",
+    "spec": {
+      "owner": "marvinroger",
+      "id": 346,
+      "name": "AsyncMqttClient",
+      "requirements": null,
+      "uri": null
+    }
+  },
+  "AsyncWebServerMod": {
+    "commit": "532a2701a6badcce45c985ff4c02a58329654f7f"
+  },
+  "DFRobotDFPlayerMini": {
+    "commit": "bc15936f565ae4dae2b1ffe14097970ea88e49f6"
+  },
+  "EmbUI": {
+    "commit": "573126754af86d7f074ad87855c39d59c92589d7"
+  },
+  "ESPAsyncTCP": {
+    "type": "library",
+    "name": "ESPAsyncTCP",
+    "version": "1.2.2",
+    "spec": {
+      "owner": "me-no-dev",
+      "id": 305,
+      "name": "ESPAsyncTCP",
+      "requirements": null,
+      "uri": null
+    }
+  },
+  "ESPAsyncUDP": {
+    "type": "library",
+    "name": "ESPAsyncUDP",
+    "version": "0.0.0-alpha+sha.697c75a025",
+    "spec": {
+      "owner": "me-no-dev",
+      "id": 359,
+      "name": "ESPAsyncUDP",
+      "requirements": null,
+      "uri": null
+    }
+  },
+  "FastLED": {
+    "type": "library",
+    "name": "FastLED",
+    "version": "3.5.0",
+    "spec": {
+      "owner": "fastled",
+      "id": 126,
+      "name": "FastLED",
+      "requirements": null,
+      "uri": null
+    }
+  },
+  "FTPClientServer": {
+    "commit": "52f0cd566d19b367032d14b0ce082be3814a4b58"
+  },
+  "GyverButton": {
+    "commit": "579f6c147af197d810d2d9d4049bbece15585397"
+  },
+  "LinkedList": {
+    "commit": "0cf24d0dac38700503f02d86154b02c0a0e6410d"
+  },
+  "microDS18B20": {
+    "commit": "333011cd8ca16239b375231d887d80d887c9e877"
+  },
+  "TaskScheduler": {
+    "type": "library",
+    "name": "TaskScheduler",
+    "version": "3.7.0",
+    "spec": {
+      "owner": "arkhipenko",
+      "id": 721,
+      "name": "TaskScheduler",
+      "requirements": null,
+      "uri": null
+    }
+  }
+}

@@ -12,3 +12,11 @@ resources/embui.zip
 /data/*.json
 resources/etags.txt
 test/
+# Local build outputs and portable binary tools
+!/include/user_config.h
+/tools/
+/output/
+/logs/
+__pycache__/
+*.pyc
+*.log

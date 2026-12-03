@@ -1,79 +1,46 @@
-## Вариант для Wemos S2 Mini и офлайн-билдер
+# FireLamp 4.2 · Wemos / LOLIN S2 Mini
 
-В этой рабочей версии добавлен профиль `s2mini` для ESP32-S2 с 4 МБ Flash.
-Из сборки исключены HUB75, DFPlayer/MP3, TM1637, локальные датчики и внешние RTC.
-Кнопка, энкодер, эффекты, веб-интерфейс, OTA и остальные программные модули сохранены.
+Переносимый билдер и прошивка для **ESP32-S2, 4 МБ Flash**, Windows 10/11 x64. Собственные Python, PlatformIO, SDK, компилятор и библиотеки включены.
 
-Инструкции по переносимому билдеру для Windows x64: [portable/README.md](portable/README.md).
-Исходники интерфейса и упаковщика находятся в `portable/`; загрузка на GitHub
-и публикация переносимого комплекта не выполняются автоматически.
+## [⬇ Скачать полный комплект 4.2](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-4.2-portable-1/FireLamp-4.2-S2Mini-GitHub.zip)
 
-Обычная сборка исходников: `pio run -e s2mini`. Первичная подготовка такой
-среды требует интернета; **готовая переносимая папка** содержит все зависимости
-и работает без интернета. Профиль S2 включает воспроизводимые исправления
-совместимости FastLED 3.7.8 / ESP-IDF 5 и LedFB / C++23.
+Распакуйте архив целиком. Откройте **FireLamp-4.2-S2Mini → Portable → Start Builder.cmd**. Папка Repository содержит исходники с историей Git; все инструменты для запуска находятся в Portable. Архивы Source code от GitHub инструментов не содержат.
 
----
+FireLamp 4.2: сохранены эффекты, Wi-Fi, веб-интерфейс, OTA, кнопка, энкодер, часы, будильник, бегущая строка, OpenWeather, NarodMon и OmniCron.
 
-__[CHANGELOG](/CHANGELOG.md)__ | [![PlatformIO CI](https://github.com/vortigont/FireLamp_JeeUI/actions/workflows/pio_build.yml/badge.svg)](https://github.com/vortigont/FireLamp_JeeUI/actions/workflows/pio_build.yml)
+## Настройка и сборка
 
-## Огненная лампа FireLamp_EmbUI
-Информер, лампа, гирлянда с поддержкой светодиодных матриц/лент ws2812 и HUB75 RGB панелей.
+1. В окне билдера выберите ширину и высоту матрицы (для ленты высота 1), GPIO ленты, цвета и ограничение тока.
+2. При необходимости включите кнопку и энкодер, задайте их выводы. GPIO19/20 заняты USB.
+3. «Собрать образ» создаёт файлы в `Portable/output/<дата-время>` без подключения к плате. Можно использовать готовое приложение либо включить пересборку исходников из комплекта.
+4. Для записи выберите COM-порт, проверьте режим и нажмите «Записать выбранное».
 
-Канал в Telegram для общения пользователей прошивки - [LampDevs](https://t.me/LampDevs)
+| Режим | Что делает |
+| --- | --- |
+| Только прошивку — по умолчанию | Обновляет приложение и выбор OTA-раздела; сохраняет LittleFS и NVS. Профиль размеров и GPIO при такой записи не применяется. |
+| Только LittleFS | Сохраняет приложение и NVS. Сохранение настроек с платы включено по умолчанию; при ошибке чтения или другой разметке запись отменяется. |
+| Полностью | Стирает Flash и записывает загрузчик, разметку, приложение и LittleFS с выбранным профилем. |
 
-Группа [ВКонтакте](https://vk.com/club226065124)
+**Для первой прошивки и перехода 3.8.1 ↔ 4.2 нужна полная запись: она удалит прежние настройки.** Отдельный littlefs.bin сам по себе не сохраняет настройки — перенос выполняется билдером при подключённой плате. Для своего профиля вместо сохранённых настроек отключите соответствующий флажок.
 
-<details>
-  <summary>Project Manifest</summary>
-Деполитизированный форк проекта "огненной" лампы [FireLamp_EmbUI](https://github.com/DmytroKorniienko/FireLamp_EmbUI).
-Проект был пересобран из старых форков и архивов репозитория пользователей и участников разработки на момент примерно 2021 года. В [исходном](https://github.com/DmytroKorniienko/FireLamp_EmbUI) проекте был полностью вырезан русский язык, задним числом переписана история разработки в Git и удалена соотвествующая тема [форума](https://community.alexgyver.ru/threads/wifi-lampa-budilnik-obsuzhdenie-proekta.1411/). Данный форк это не срез исходного репозитория, хотя сохранил часть общей истории до определенного момента.
-</details>
+## Подключение
 
+![Схема подключения Wemos S2 Mini](portable/wiring-s2mini.png)
 
+[Пояснения к схеме](portable/WIRING.txt) · [Подробная инструкция билдера](portable/README.md)
 
-### Галерея
+Это комплект для **ESP32-S2 Mini**. Прошивка и инструменты ESP8266 из соседнего варианта для этой платы не подходят. HUB75, DFPlayer/MP3 и TM1637 исключены; точный состав варианта описан в инструкции Portable.
 
-[![ESP32 FireLamp RGB HUB75 Informer panel Demo](https://img.youtube.com/vi/ZrAhoebgl2Q/0.jpg)](https://www.youtube.com/watch?v=ZrAhoebgl2Q)
+## Проверки и ограничения
 
+В исходном комплекте приложены отчёты о прежней автономной компиляции, первичной прошивке S2 Mini и проверке запуска. Новые режимы частичной записи проверялись программно; их аппаратная проверка и работа эффектов с реальной матрицей не подтверждены. Эти отчёты сохранены как сведения автора комплекта.
 
-## Содержание
-- [Огненная лампа FireLamp\_EmbUI](#огненная-лампа-firelamp_embui)
-  - [Галерея](#галерея)
-- [Содержание](#содержание)
-  - [WiKi проекта](#wiki-проекта)
-  - [Концепт](#концепт)
-  - [Библиотеки, используемые в проекте](#библиотеки-используемые-в-проекте)
-  - [ESP8266 vs ESP32](#esp8266-vs-esp32)
+При публикации дополнительно проверяются целостность ZIP, соответствие исходников архиву, SHA-256 готовых бинарников, пустая заводская NVS, создание полного образа, отказ на неверных GPIO и запуск GUI. Точный отчёт прилагается к релизу. Запись на физическую плату при публикации не выполняется. Для исходников ядра/компилятора и их лицензий используйте сохранённые сведения внутри Portable.
 
-### WiKi проекта
-Актуальную документацию по проекту можно найти в [WiKi](https://github.com/vortigont/FireLamp_JeeUI/wiki)
+Комплект рассчитан на Windows 10/11 x64 и доступную для записи папку. Системные Python/Git/PlatformIO и права администратора для работы готового комплекта не требуются. USB CDC порт платы должен распознаваться Windows.
 
-### Прошивка / сборка проекта
-Подробно опции прошивки сборки описаны в [WiKi](https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0-%D0%B8-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B0-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0)
-Залить собраную прошивку можно через [ESPWebFlasher](https://vortigont.github.io/ESPWebFlasher/FireLamp/)
+## История и другие варианты
 
-### Концепт
-Исходный проект был полностью реструктурирован и переписан. Из "огненой лампы" проект трансформировался в универсальный движёк для работы как с адресными лентами так и RGB HUB75 панелями. Проект академический, используется как платформа для разработки отдельных библиотек под платфому ESP32. Целью разработок - создание качественных асинхронных библиотек, классов и компонентов.
+Настоящий форк [vortigont/FireLamp_JeeUI](https://github.com/vortigont/FireLamp_JeeUI). Исходная история и GPL-3.0 сохранены: [LICENSE](LICENSE), [README upstream](README_UPSTREAM.md).
 
-В разработке основное внимание уделяется структуре кода, декомпозиции и объектоориентированности в ущерб набору "фич" и количества функций.
-Основная идея развития - проект должен быть лекго конфигурируем и полностью настраиваться без необходимости создания дремучих конфиг файлов и пересборок уникальных прошивок. Вся периферия и функционал должен быть максимально гибко настраиваем уже во время работы кода без необходимости пересборки/перепрошивки проекта.
-Проект поставляется в виде [бинарных сборок](https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0-%D0%B8-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B0-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0), может быть прошит и использован с любым шильдом/платой под HUB75 информеры/ленты. назначение выводов под периферию выполняется целиком из WebUI.
-
-### Библиотеки, используемые в проекте
-В процессе работы на проектом были разработаны с нуля или адаптированы следующие библиотеки:
- - [EmbUI](https://github.com/vortigont/EmbUI) - Embedded WebUI framefork. Building interactive UI based on websockets for your Arduino projects
- - [ESPAsyncButton](https://github.com/vortigont/ESPAsyncButton) - Event-based asynchronous button library for ESP32 family chips. It generate events for various button press patterns, like short/long press, clicks, autorepeat, multiple clicks
- - [LedFB](https://github.com/vortigont/LedFB) - template-based LED framebuffer library for FastLED / AdafruitGFX API
- - [DFMiniMp3](https://github.com/vortigont/DFMiniMp3) - библиотека DFPlayer'а от [Makuna](https://github.com/Makuna/DFMiniMp3), адаптированная для run-time конфигурации
- - [esp32-flashz](https://github.com/vortigont/esp32-flashz) - zlib compressed OTA firmware update for ESP32. Implements on-the-fly OTA images decompression on upload/flashing
- - [TM1637](https://github.com/vortigont/TM1637) - адаптированная библиотека от [AKJ7](https://github.com/AKJ7/TM1637) переработанная для дополнительных эффектов анимации
- - [ESP32-DNSServerAsync](https://github.com/vortigont/ESP32-DNSServerAsync) - Async version of ESP32's DNSServer based on AsyncUDP lib 
- - [CronoS]https://github.com/vortigont/CronoS) - task scheduler for ESP32 based on RTOS with CRON syntax sugar
-
-
-### ESP8266 vs ESP32
-Разработка ведется под контроллеры семейства **esp32**. ESP8266 морально устарел, было принято решение не тратить время на поддержку совместимости и уделить больше времени и ресурсов актуальной платформе.
-Последний стабильно работающий на контроллерах 8266 выпуск проекта - версия v3.1.1 в ветке [compat_8266](../../tree/compat_8266), прочий код в ветке [legacy](../../tree/legacy).
-
-
+[Все три варианта FireLamp Portable](https://github.com/jeronimo701/FireLamp-Portable) · [ESP8266 3.2.0](https://github.com/jeronimo701/FireLamp-Portable/tree/matrix20x10-esp8266) · [S2 Mini 3.8.1](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-3-8-1-portable) · [S2 Mini 4.2](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-4-2-portable)

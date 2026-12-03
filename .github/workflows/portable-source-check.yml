@@ -1,0 +1,17 @@
+name: Portable builder Python syntax
+on:
+  workflow_dispatch:
+  push:
+    branches: ["codex/s2mini-4-2-portable"]
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check Python source syntax
+        run: python -m compileall -q portable

@@ -162,22 +162,12 @@ void set_ledstrip(Interface *interf, JsonVariantConst data, const char* action){
         for (JsonPairConst kvp : jo)
             dst[kvp.key()] = kvp.value();
 
-        doc[T_display_type] = data[T_display_type];   // move led type key to the root of the object
+        doc[T_display_type] = e2int(engine_t::ws2812);   // move led type key to the root of the object
         dst.remove(T_display_type);
 
         // save new led strip config to file
         serializeJson(doc, Serial);
         embuifs::serialize2file(doc, TCONST_fcfg_display);
-    }
-
-    // if we are in hub75 mode, than need a reboot to load ws2812 engine
-    if (display.get_engine_type() != engine_t::ws2812){
-        // reboot in 5 sec
-        Task *t = new Task(5 * TASK_SECOND, TASK_ONCE, nullptr, &ts, false, nullptr, [](){ ESP.restart(); });
-        t->enableDelayed();
-
-        if (interf) basicui::page_system_settings(interf, {}, NULL);
-        return;
     }
 
     // установка максимального тока FastLED
@@ -219,71 +209,6 @@ void set_ledstrip(Interface *interf, JsonVariantConst data, const char* action){
 
 }
 
-
-void set_hub75(Interface *interf, JsonVariantConst data, const char* action){
-    {
-        JsonDocument doc;
-        if (embuifs::deserializeFile(doc, TCONST_fcfg_display)) doc.clear();
-
-        // if this is a request with no data, then just provide existing configuration and quit
-        if (data.isNull()){
-            if (interf){
-                interf->json_frame_value(doc[T_hub75]);
-                interf->json_frame_flush();
-            }
-            return;
-        }
-
-        JsonVariant dst = doc[T_hub75].isNull() ? doc[T_hub75].to<JsonObject>() : doc[T_hub75];
-
-        JsonObjectConst jo(data);
-        // copy keys to a destination object
-        for (JsonPairConst kvp : jo)
-            dst[kvp.key()] = kvp.value();
-
-        //doc[T_display_type] = e2int(engine_t::hub75);   // set engine to hub75
-        doc[T_display_type] = data[T_display_type];    // move display type key to the root of the object
-        dst.remove(T_display_type);
-
-        // save new led strip config to file
-        embuifs::serialize2file(doc, TCONST_fcfg_display);
-    }
-
-    if (interf) basicui::page_system_settings(interf, {}, NULL);
-    Task *t = new Task(5 * TASK_SECOND, TASK_ONCE, nullptr, &ts, false, nullptr, [](){ ESP.restart(); });
-    t->enableDelayed();
-}
-
-void getset_tm1637(Interface *interf, JsonVariantConst data, const char* action){
-    {
-        JsonDocument doc;
-        if (embuifs::deserializeFile(doc, TCONST_fcfg_display)) doc.clear();
-
-        // if this is a request with no data, then just provide existing configuration and quit
-        if (data.isNull()){
-            if (interf && doc[T_tm1637].is<JsonObject>()){
-                interf->json_frame_value(doc[T_tm1637]);
-                interf->json_frame_flush();
-            }
-            return;
-        }
-
-        JsonVariant dst = doc[T_tm1637].isNull() ? doc[T_tm1637].to<JsonObject>() : doc[T_tm1637];
-
-        JsonObjectConst jo(data);
-        // copy keys to a destination object
-        for (JsonPairConst kvp : jo)
-            dst[kvp.key()] = kvp.value();
-
-        embuifs::serialize2file(doc, TCONST_fcfg_display);
-
-        JsonVariantConst cfg(dst);
-        // reconfig the display
-        tm1637_configure(cfg);
-    }
-
-    if (interf) ui_page_setup_devices(interf, {}, NULL);
-}
 
 void getset_settings_other(Interface *interf, JsonVariantConst data, const char* action){
 

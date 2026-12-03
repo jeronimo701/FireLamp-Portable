@@ -44,7 +44,7 @@
 #include "ArduinoJson.h"
 #include "freertos/timers.h"
 
-#define ENCODER_SWITCH_MODES    3       // number of modes encoder could switch to (brightness, effects, mp3volume)
+#define ENCODER_SWITCH_MODES    2       // number of modes encoder could switch to (brightness, effects)
 
 struct ButtonAction {
     ESPButton::event_t e;

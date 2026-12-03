@@ -53,20 +53,19 @@
 #include "omnicron/omnicron.hpp"
 #include "mod_textq.hpp"
 #include "weather/weather.hpp"
-#include "sensors/sensors.hpp"
+
 
 #include "log.h"
 
 
 // array with all available module names (labels) we can run
-static constexpr std::array<const char*, 7> wdg_list = {
+static constexpr std::array<const char*, 6> wdg_list = {
   T_alrmclock,
   T_clock,
   T_narodmon,
   T_omnicron,
   T_txtscroll,
-  T_weather,
-  T_sensors
+  T_weather
 };
 
 static constexpr const char* T_ui_page_module_mask    = "ui_page_module_*";
@@ -275,7 +274,6 @@ size_t GenericModuleProfiles::mkProfilesIndex(JsonArray arr){
 }
 
 
-
 // ****  GenericGFXModule methods
 /*
 bool GenericGFXModule::getOverlay(){
@@ -307,13 +305,11 @@ bool GenericGFXModule::getCanvas(){
 */
 
 
-
 // ****  Module Manager methods
 
 ModuleManager::~ModuleManager(){
   unsetHandlers();
 }
-
 
 
 void ModuleManager::setHandlers(){
@@ -468,8 +464,6 @@ void ModuleManager::_spawn(const char* label){
     w = std::make_unique<ModWeatherSource>();
   } else if(std::string_view(label).compare(T_narodmon) == 0){
     w = std::make_unique<ModNarodMonSource>();
-  } else if(std::string_view(label).compare(T_sensors) == 0){
-    w = std::make_unique<SensorManager>();
   } else
     return;   // no such module exist
 
@@ -639,4 +633,3 @@ void ModuleManager::_cmdEventHandler(esp_event_base_t base, int32_t id, void* da
     default:;
   }
 }
-

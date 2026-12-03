@@ -14,3 +14,11 @@ resources/embui.zip
 resources/etags.txt
 test/
 temp/
+/.venv-pio/
+/dist/
+/build-*.log
+/flash-*.log
+/boot-*.log
+/package-*.log
+/portable-*.log
+__pycache__/

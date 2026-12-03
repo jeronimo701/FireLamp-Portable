@@ -51,14 +51,11 @@ String ha_autodiscovery();
 #endif
 
 
-
-
 // restores LED fb config from file
 void led_fb_setup();
 
 // MQTT callback
 void mqttOnMessageCallback(char* topic, char* payload, AsyncMqttClientMessageProperties properties, size_t len, size_t index, size_t total);
-
 
 
 // Arduino setup
@@ -97,12 +94,8 @@ void setup() {
 
     // Load display configuration from file and create a proper LED buffer
     display.start();
-    // Load tm1637 if enabled
-    tm1637_setup();
     // Load button support if enabled
     button_cfg_load();
-    // Load DFPlayer support if enabled
-    dfplayer_cfg_load();
 
     // Lamp object initialization must be done AFTER display.start(), so that display object could create pixel buffer first
     myLamp.lamp_init();

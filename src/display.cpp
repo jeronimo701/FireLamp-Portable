@@ -44,7 +44,7 @@ An object file for LED output devices, backends and buffers
 #include "devices.h"
 #include "embuifs.hpp"
 #include "char_const.h"
-#include "ESP32-HUB75-MatrixPanel-I2S-DMA.h"
+
 #include "log.h"
 
 #define FASTLED_VOLTAGE         5
@@ -59,9 +59,7 @@ bool LEDDisplay::start(){
     // if config can't be loaded, then just quit, 'cause we need at least an engine type to run
     if (embuifs::deserializeFile(doc, TCONST_fcfg_display)) return false;
 
-    // a shortcut for hub75 testing
-    if (doc[T_display_type] == static_cast<int>(engine_t::hub75))
-        return _start_hub75(doc);
+    // This build supports addressable LED strips only.
 
     return _start_rmt(doc);
 }
@@ -127,55 +125,6 @@ bool LEDDisplay::_start_rmt_engine(){
   return true;
 }
 
-bool LEDDisplay::_start_hub75(const JsonDocument& doc){
-  // do not mess with existing engine
-  if (_dengine) return false;
-    _etype = engine_t::hub75;
-
-
-    // shortcut to hub75 config object
-    JsonVariantConst o = doc[T_hub75];
-
-    // check if config is empty
-    if (o.isNull() || !o.size())
-        return false;
-
-    tiles.setTileDimensions(o[T_width], o[T_height], 1, 1);
-
-    // HUB75 config struct
-    HUB75_I2S_CFG::i2s_pins _pins{ o[T_R1], o[T_G1], o[T_B1], o[T_R2], o[T_G2], o[T_B2],
-                                    o[T_A], o[T_B], o[T_C], o[T_D], o[T_E],
-                                    o[T_LAT], o[T_OE], o[T_CLK]
-    };
-
-    HUB75_I2S_CFG mxconfig(
-                        o[T_width], o[T_height],
-                        1,                                                              // chain length
-                        _pins,                                                          // pin mapping
-                        static_cast<HUB75_I2S_CFG::shift_driver>( o[T_shift_drv] ),     // driver chip
-			                  HUB75_I2S_CFG::line_driver::TYPE138,                            // default
-                        false,                                                          // double buff (we do not need it)
-                        static_cast<HUB75_I2S_CFG::clk_speed>( o[T_clk_rate] | DEFAULT_I2S_CLOCK_RATE ),
-                        o[T_lat_blank] | 2,
-                        o[T_clk_phase],
-                        o[T_min_refresh] | 60,
-                        o[T_color_depth] | 6
-    );
-
-    // check if panel size not a zero
-    if (!mxconfig.mx_width || !mxconfig.mx_height) return false;
-
-    _dengine = new ESP32HUB75_DisplayEngine(mxconfig);
-
-    // attach buffer to an object that will perform matrix layout trasformation on buffer access
-    _canvas = std::make_shared< LedFB<CRGB> >(o[T_width], o[T_height], _dengine->getBuffer());
-    // this is a simple flat matrix so I use default 2D transformation
-    _gfx = std::make_shared< LedFB_GFX >(_canvas);
-
-    brightness(_brt);   // reset brightness level
-
-    return true;
-}
 
 /*
 std::shared_ptr< LedFB<uint16_t> > LEDDisplay::getOverlay(){
@@ -206,7 +155,6 @@ void LEDDisplay::updateStripeLayout(uint16_t w, uint16_t h, uint16_t wcnt, uint1
                             bool snake, bool vert, bool vmirr, bool hmirr,
                             bool tsnake, bool tvert, bool tvmirr, bool thmirr){
 
-    if (_etype == engine_t::hub75) return;   // no resize for HUB75 driver
 
     tiles.setLayout(snake, vert, vmirr, hmirr);
     tiles.tileLayout.setLayout(tsnake, tvert, tvmirr, thmirr);
@@ -236,7 +184,7 @@ uint8_t LEDDisplay::brightness(uint8_t brt){
 
 
 uint8_t LEDDisplay::brightness(){
-  return _etype == engine_t::hub75 ? _brt : FastLED.getBrightness();
+  return FastLED.getBrightness();
 }
 
 void LEDDisplay::print_stripe_cfg(){

@@ -75,18 +75,6 @@ void set_effect_control(Interface *interf, JsonVariantConst data, const char* ac
 void set_ledstrip(Interface *interf, JsonVariantConst data, const char* action = NULL);
 
 /**
- * @brief Set/get HUB75 configuration values
- * 
- */
-void set_hub75(Interface *interf, JsonVariantConst data, const char* action = NULL);
-
-/**
- * @brief Set/get tm1637 configuration values
- * 
- */
-void getset_tm1637(Interface *interf, JsonVariantConst data, const char* action = NULL);
-
-/**
  * @brief Get/Set other settings on page (прочие настройки, настройки эффектов)
  * 
  * @param interf 
@@ -97,7 +85,7 @@ void getset_settings_other(Interface *interf, JsonVariantConst data, const char*
 
 /**
  * @brief show page with buttons leading to confgigiration of additional devices attached
- * i.e. tm1637, mp3player, etc...
+ * Button and encoder configuration.
  * 
  * @param interf 
  * @param data 
@@ -123,15 +111,6 @@ void event_publisher(void* handler_args, esp_event_base_t base, int32_t id, void
  * 
  */
 void page_button_setup(Interface *interf, JsonVariantConst data, const char* action = NULL);
-
-
-// ========== DFPlayer
-
-/**
- * @brief DFPlayer configuration page
- * 
- */
-void page_dfplayer_setup(Interface *interf, JsonVariantConst data, const char* action = NULL);
 
 
 // ==========

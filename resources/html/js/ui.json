@@ -4,341 +4,7 @@
   "descr":"FireLamp UI objects",
 
   "settings":{
-    "hub75":{
-      "section":"display_hub75",
-      "label":"Параметры HUB75 панели",
-      "block":[
-        {
-          "id":"dtype",
-          "html":"hidden",
-          "value":1
-        },
-        {
-          "html":"comment",
-          "label":"Изменение параметров панели вызовет перезагрузку контроллера.<br>Подробнее о параметрах настройки см. <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-LED-%D0%B4%D0%B8%D1%81%D0%BF%D0%BB%D0%B5%D1%8F#hub75-api\" target=\"_blank\">WiKi</a>"
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"Размерность панели"
-        },
-        {
-          "section":"hub75_wh",
-          "line":true,
-          "block":[
-            {
-              "id":"width",
-              "html":"input",
-              "type":"number",
-              "label":"Ширина",
-              "min":32,
-              "step":32
-            },
-            {
-              "id":"height",
-              "html":"input",
-              "type":"number",
-              "label":"Высота",
-              "min":16,
-              "step":16
-            }
-          ]
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"GPIO данных цветности"
-        },
-        {
-          "section":"hub75_gpio_rgb1",
-          "line":true,
-          "block":[
-            {
-              "id":"R1",
-              "html":"input",
-              "type":"number",
-              "label":"R1",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"G1",
-              "html":"input",
-              "type":"number",
-              "label":"G1",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"B1",
-              "html":"input",
-              "type":"number",
-              "label":"B1",
-              "value":-1,
-              "min":-1,
-              "step":1
-            }
-          ]
-        },
-        {
-          "section":"hub75_gpio_rgb2",
-          "line":true,
-          "block":[
-                {
-              "id":"R2",
-              "html":"input",
-              "type":"number",
-              "label":"R2",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"G2",
-              "html":"input",
-              "type":"number",
-              "label":"G2",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"B2",
-              "html":"input",
-              "type":"number",
-              "label":"B2",
-              "value":-1,
-              "min":-1,
-              "step":1
-            }
-          ]
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"адресные GPIO"
-        },
-        {
-          "section":"hub75_gpio_abcde",
-          "line":true,
-          "block":[
-            {
-              "id":"A",
-              "html":"input",
-              "type":"number",
-              "label":"addr A",
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"B",
-              "html":"input",
-              "type":"number",
-              "label":"addr B",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"C",
-              "html":"input",
-              "type":"number",
-              "label":"addr C",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"D",
-              "html":"input",
-              "type":"number",
-              "label":"addr D",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"E",
-              "html":"input",
-              "type":"number",
-              "label":"addr E",
-              "value":-1,
-              "min":-1,
-              "step":1
-            }
-          ]
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"управляющие GPIO"
-        },
-        {
-          "section":"hub75_gpio_col",
-          "line":true,
-          "block":[
-            {
-              "id":"CLK",
-              "html":"input",
-              "type":"number",
-              "label":"Clock",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"OE",
-              "html":"input",
-              "type":"number",
-              "label":"OE",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"LAT",
-              "html":"input",
-              "type":"number",
-              "label":"Latch",
-              "value":-1,
-              "min":-1,
-              "step":1
-            }
-          ]
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"параметры I2S DMA"
-        },
-        {
-          "section":"hub75_drv",
-          "line":true,
-          "block":[
-            {
-              "id":"clkphase",
-              "html":"input",
-              "label":"Фаза CLK",
-              "type":"checkbox"
-            },
-            {
-              "id":"driver",
-              "html":"select",
-              "value":0,
-              "label":"Драйвер",
-              "section":"options",
-              "block":[
-                {
-                  "value":0,
-                  "label":"Универсальный"
-                },
-                {
-                  "value":1,
-                  "label":"FM6124"
-                },
-                {
-                  "value":2,
-                  "label":"FM6126A"
-                },
-                {
-                  "value":3,
-                  "label":"ICN2038S"
-                },
-                {
-                  "value":4,
-                  "label":"MBI5124"
-                },
-                {
-                  "value":5,
-                  "label":"DP3246_SM5368"
-                }
-              ]
-            },
-            {
-              "id":"clkrate",
-              "html":"select",
-              "value":8000000,
-              "label":"Частота Clk",
-              "section":"options",
-              "block":[
-                {
-                  "value":8000000,
-                  "label":"8 МГц"
-                },
-                {
-                  "value":16000000,
-                  "label":"16 МГц"
-                },
-                {
-                  "value":20000000,
-                  "label":"20 МГц"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "section":"hub75_etc",
-          "line":true,
-          "block":[
-            {
-              "id":"colordpth",
-              "html":"input",
-              "type":"number",
-              "label":"Глубина цвета, бит",
-              "value":6,
-              "min":3,
-              "max":8,
-              "step":1
-            },
-            {
-              "id":"minrr",
-              "html":"input",
-              "type":"number",
-              "label":"мин частота обновления, Hz",
-              "min":60,
-              "value":60,
-              "step":1
-            },
-            {
-              "id":"latblank",
-              "html":"input",
-              "type":"number",
-              "label":"затенение LAT",
-              "value":2,
-              "min":1,
-              "max":4,
-              "step":1
-            }
-          ]
-        },
-        {
-          "id":"display_hub75",
-          "html":"button",
-          "type":"submit",
-          "label":"🖫 Сохранить"
-        },
-        {
-          "id":"sys_page_settings",
-          "html":"button",
-          "color": "green",
-          "type":"generic",
-          "label":"🔙 Выход"
-        }
-      ]
-    },
+
     "ws2812":{
       "section": "display_ws2812",
       "label": "Параметры адресной ленты",
@@ -557,94 +223,7 @@
         }
       ]
     },
-    "tm1637":{
-      "section":"set_display_tm1637",
-      "main": true,
-      "label":"Параметры дисплея TM1637",
-      "block":[
-        {
-          "id":"enabled",
-          "html":"input",
-          "label":"Активировать дисплей TM1637",
-          "type":"checkbox"
-        },
-        {
-          "section": "gpio",
-          "line": true,
-          "block": [
-            {
-              "id": "CLK",
-              "html": "input",
-              "value": -1,
-              "type": "number",
-              "label": "Clk gpio",
-              "min": -1,
-              "step": 1
-            },
-            {
-              "id": "data",
-              "html": "input",
-              "value": -1,
-              "type": "number",
-              "label": "DIO gpio",
-              "min": -1,
-              "step": 1
-            }
-          ]
-        },
-        {
-          "id": "brtOn",
-          "html": "input",
-          "type": "range",
-          "value": 5,
-          "min": 1,
-          "max": 7,
-          "step": 1,
-          "label": "Яркость"
-        },
-        {
-          "id": "brtOff",
-          "html": "input",
-          "type": "range",
-          "value": 1,
-          "min": 0,
-          "max": 7,
-          "step": 1,
-          "label": "Яркость при выключенной лампе (0 - погасить)"
-        },
-        {
-          "section": "opts",
-          "line": true,
-          "block": [
-            {
-              "id":"clk12h",
-              "html":"input",
-              "label":"12-часовой формат отображения",
-              "type":"checkbox"
-            },
-            {
-              "id":"lzero",
-              "html":"input",
-              "label":"Отображать ведущий 0 в часах",
-              "type":"checkbox"
-            }
-          ]
-        },
-        {
-          "id": "set_display_tm1637",
-          "html": "button",
-          "type": 1,
-          "color": "green",
-          "label": "🖫 Сохранить"
-        },
-        {
-          "id": "sys_page_settings",
-          "html": "button",
-          "type": 0,
-          "label": "🔙 Выход"
-        }
-      ]
-    },
+
     "button":{
       "section":"set_button",
       "main": true,
@@ -851,139 +430,7 @@
         }
       ]
     },
-    "dfplayer":{
-      "section":"set_dfplayer",
-      "main": true,
-      "label":"🔊 Параметры MP3 DFPlayer",
-      "block":[
-        {
-          "section": "set_dfplayer_device",
-          "label": "DFPlayer device",
-          "hidden": true,
-          "block":[
-            {
-              "section": "dfdev01",
-              "line": true,
-              "block": [
-                {
-                  "id":"enabled",
-                  "html":"input",
-                  "label":"Enable DFPlayer",
-                  "type":"checkbox"
-                },
-                {
-                  "id":"driver",
-                  "html":"select",
-                  "value":0,
-                  "label":"Chip model",
-                  "section":"options",
-                  "block":[
-                    {
-                      "value":0,
-                      "label":"Generic DFPlayer"
-                    },
-                    {
-                      "value":1,
-                      "label":"No Ack models"
-                    },
-                    {
-                      "value":2,
-                      "label":"No checksum models"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "section": "dfdev02",
-              "line": true,
-              "block": [
-                {
-                  "id": "rx",
-                  "html":"input",
-                  "value": -1,
-                  "type": "number",
-                  "label": "GPIO RX",
-                  "min": -1,
-                  "step": 1
-                },
-                {
-                  "id": "timeout",
-                  "html":"input",
-                  "value": 900,
-                  "type": "number",
-                  "label": "Ack timeout, ms",
-                  "min": 100,
-                  "max": 2000,
-                  "step": 50
-                },
-                {
-                  "id": "tx",
-                  "html":"input",
-                  "value": -1,
-                  "type": "number",
-                  "label": "GPIO TX",
-                  "min": -1,
-                  "step": 1
-                }
-              ]
-            },
-            {
-              "id": "set_dfplayer_device",
-              "html": "button",
-              "type": 1,
-              "color": "green",
-              "label": "🖫 Сохранить"
-            },
-            {
-              "id": "sys_page_settings",
-              "html": "button",
-              "type": 0,
-              "label": "🔙 Выход"
-            }
-          ]
-        },
-        {
-          "section": "set_dfplayer_opt",
-          "label": "Функции DFPlayer",
-          "hidden": true,
-          "block":[
-            {
-              "section": "dffunc01",
-              "line": true,
-              "block": [
-                {
-                  "id":"eff_tracks",
-                  "html":"input",
-                  "label":"Effects sounds",
-                  "type":"checkbox"
-                },
-                {
-                  "id":"eff_tracks_loop",
-                  "html":"input",
-                  "label":"Loop Effects",
-                  "type":"checkbox"
-                }
-              ]
-            },
-            {
-              "id": "set_dfplayer_opt",
-              "html": "button",
-              "type": 1,
-              "color": "green",
-              "label": "🖫 Сохранить"
-            },
-            {
-              "id": "sys_page_settings",
-              "html": "button",
-              "type": 0,
-              "label": "🔙 Выход"
-            }
 
-          ]
-        }
-      ]
-    },
     "otheropts":{
       "section": "set_other",
       "label": "Параметры",
@@ -1179,25 +626,6 @@
             },
             {
               "id": "ui_page_module_narodmon",
-              "html": "button",
-              "type": 0,
-              "label": "🛠 Параметры"
-            }
-          ]
-        },
-        {
-          "section":"sensors",
-          "line":true,
-          "block":[
-            {
-              "id":"set_modstate_sensors",
-              "html":"input",
-              "label":"🌡 Локальные датчики",
-              "type":"checkbox",
-              "onChange": true
-            },
-            {
-              "id": "ui_page_module_sensors",
               "html": "button",
               "type": 0,
               "label": "🛠 Параметры"
@@ -2170,24 +1598,6 @@
             "label":"🔙 Выход"
           }
         ]
-      },
-      "sensors":{
-        "section":"set_modcfg_sensors",
-        "label":"🌡 Локальные датчики",
-        "main":true,
-        "block":[
-          {
-            "html":"comment",
-            "label":"настройки лежат в файле sensors.json, править через FTP"
-          },
-          {
-            "id":"ui_page_modules",
-            "html":"button",
-            "color": "green",
-            "type":"generic",
-            "label":"🔙 Выход"
-          }
-        ]
       }
     },
     "gpiosetup":{
@@ -2298,7 +1708,7 @@
                   "min": -1
                 }
               ]
-            }    
+            }
           ]
         },
         { "html":"spacer" },
@@ -2631,16 +2041,6 @@
                 "min":0,
                 "max":59,
                 "step":1
-              },
-              {
-                "id":"snd",
-                "html":"input",
-                "type":"number",
-                "label":"Мелодия",
-                "min":0,
-                "max":9,
-                "step":1,
-                "value":1
               }
             ]
           },
@@ -3006,10 +2406,10 @@
                 "color": "green",
                 "type":"generic",
                 "label":"🔙 Выход"
-              }    
+              }
             ]
           }
-        ]    
+        ]
       },
       "profile_editor":{
         "section":"mod_txtscroll_body",
@@ -3093,7 +2493,7 @@
                         "max":256,
                         "step":1
                       }
-                    ]  
+                    ]
                   },
                   {
                     "section":"uidata",
@@ -3243,13 +2643,7 @@
               "type": "checkbox",
               "onChange": true
             },
-            {
-              "id": "mp3mute",
-              "html": "input",
-              "label": "🔇 Откл. мелодии",
-              "type": "checkbox",
-              "onChange": true
-            },
+
             {
               "id": "dev_lcurve",
               "html": "select",
@@ -3286,16 +2680,7 @@
             }
           ]
         },
-        {
-          "id": "mp3vol",
-          "html": "input",
-          "type": "range",
-          "min": 1,
-          "max": 30,
-          "step": 1,
-          "label": "📢 MP3 Громкость",
-          "onChange": true
-        },
+
         {
           "id": "ui_page_effects",
           "html": "button",
@@ -3613,7 +2998,7 @@
           "value":10,
           "onChange": true
         },
-    
+
         {
           "id":"eff_control_2",
           "html":"select",

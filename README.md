@@ -1,3 +1,20 @@
+## Вариант для Wemos S2 Mini и офлайн-билдер
+
+В этой рабочей версии добавлен профиль `s2mini` для ESP32-S2 с 4 МБ Flash.
+Из сборки исключены HUB75, DFPlayer/MP3, TM1637, локальные датчики и внешние RTC.
+Кнопка, энкодер, эффекты, веб-интерфейс, OTA и остальные программные модули сохранены.
+
+Инструкции по переносимому билдеру для Windows x64: [portable/README.md](portable/README.md).
+Исходники интерфейса и упаковщика находятся в `portable/`; загрузка на GitHub
+и публикация переносимого комплекта не выполняются автоматически.
+
+Обычная сборка исходников: `pio run -e s2mini`. Первичная подготовка такой
+среды требует интернета; **готовая переносимая папка** содержит все зависимости
+и работает без интернета. Профиль S2 включает воспроизводимые исправления
+совместимости FastLED 3.7.8 / ESP-IDF 5 и LedFB / C++23.
+
+---
+
 __[CHANGELOG](/CHANGELOG.md)__ | [![PlatformIO CI](https://github.com/vortigont/FireLamp_JeeUI/actions/workflows/pio_build.yml/badge.svg)](https://github.com/vortigont/FireLamp_JeeUI/actions/workflows/pio_build.yml)
 
 ## Огненная лампа FireLamp_EmbUI

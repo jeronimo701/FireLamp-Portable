@@ -44,19 +44,6 @@ Copyright © 2023 Emil Muratov (vortigont)
 #pragma once
 #include "ui.h"
 
-/**
- * @brief Read configuration and setup TM1637 Display if required
- * 
- */
-void tm1637_setup();
-
-/**
- * @brief (re)configure TM1637 with supplied config object
- * 
- * @param tm JsonObject with configuration params
- */
-void tm1637_configure(JsonVariantConst cfg);
-
 // ========== Button
 
 void button_cfg_load();
@@ -74,27 +61,3 @@ void getset_btn_lock(Interface *interf, const JsonVariantConst data, const char*
 
 // get/set encoder's configuration to/from WebUI
 void getset_encoder_gpio(Interface *interf, const JsonVariantConst data, const char* action  = NULL);
-
-// *** DFPlayer
-
-// Load DFPlayer configuration from JSON on flash
-void dfplayer_cfg_load();
-
-/**
- * @brief configure hw options for DFPlayer
- * it could be executes either
- * 
- * @param cfg 
- */
-void dfplayer_setup_device(JsonVariantConst cfg);
-
-/**
- * @brief configure playback options for player
- * 
- * @param cfg 
- */
-void dfplayer_setup_opt(JsonVariantConst cfg);
-
-void getset_dfplayer_device(Interface *interf, const JsonVariantConst data, const char* action  = NULL);
-
-void getset_dfplayer_opt(Interface *interf, const JsonVariantConst data, const char* action  = NULL);

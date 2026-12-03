@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.svg" alt="FireLamp Portable — ESP8266 и Wemos S2 Mini" width="100%"></p>
+<p align="center"><img src="docs/banner.png" alt="FireLamp Portable — ESP8266 и Wemos S2 Mini" width="100%"></p>
 
 # FireLamp Portable
 

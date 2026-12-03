@@ -52,14 +52,11 @@ String ha_autodiscovery();
 #endif
 
 
-
-
 // restores LED fb config from file
 void led_fb_setup();
 
 // MQTT callback
 void mqttOnMessageCallback(char* topic, char* payload, AsyncMqttClientMessageProperties properties, size_t len, size_t index, size_t total);
-
 
 
 // Arduino setup
@@ -71,10 +68,8 @@ void setup() {
 #if ARDUINO_USB_MODE == 0
     Serial.setDebugOutput(true);
 #endif
-    // let USB-serial connect
-    #if EMBUI_DEBUG_LEVEL > 3 || LAMP_DEBUG_LEVEL > 3
-        delay(4000);
-    #endif
+    // Allow the native USB CDC port to enumerate before startup logging.
+    delay(2000);
 #else
     Serial.begin(115200);
 #endif
@@ -100,12 +95,8 @@ void setup() {
 
     // Load display configuration from file and create a proper LED buffer
     display.start();
-    // Load tm1637 if enabled
-    tm1637_setup();
     // Load button support if enabled
     button_cfg_load();
-    // Load DFPlayer support if enabled
-    dfplayer_cfg_load();
 
     // Lamp object initialization must be done AFTER display.start(), so that display object could create pixel buffer first
     // TODO: this is ugly

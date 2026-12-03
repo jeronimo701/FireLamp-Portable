@@ -146,11 +146,6 @@ void ButtonEventHandler::_btnEventHandler(ESPButton::event_t e, const EventMsg* 
         EVT_POST_DATA(LAMP_SET_EVENTS, e2int(lamp_t::effSwitchStep), &diff, sizeof(diff));
         LOGV(T_encoder, println, "effsw");
         break;
-      case 2 :
-      // mp3 vol control
-        EVT_POST_DATA(LAMP_SET_EVENTS, e2int(lamp_t::mp3volstep), &diff, sizeof(diff));
-        LOGV(T_encoder, println, "vol");
-        break;
       default :
       // by default change brightness
         EVT_POST_DATA(LAMP_SET_EVENTS, e2int(lamp_t::brightness_step), &diff, sizeof(diff));
@@ -297,5 +292,3 @@ void PCNT_Encoder::_poller(){
   LOGV(T_encoder, printf, "Counter:%d\n", m.cntr );
   EVT_POST_DATA(EBTN_ENC_EVENTS, e2int(ESPButton::event_t::encCount), &m, sizeof(m));
 }
-
-

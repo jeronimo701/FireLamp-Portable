@@ -48,14 +48,12 @@ Copyright © 2023 Emil Muratov (vortigont)
  * @brief Read configuration and setup TM1637 Display if required
  * 
  */
-void tm1637_setup();
 
 /**
  * @brief (re)configure TM1637 with supplied config object
  * 
  * @param tm JsonObject with configuration params
  */
-void tm1637_configure(JsonVariantConst cfg);
 
 // ========== Button
 
@@ -78,7 +76,6 @@ void getset_encoder_gpio(Interface *interf, const JsonObject *data, const char* 
 // *** DFPlayer
 
 // Load DFPlayer configuration from JSON on flash
-void dfplayer_cfg_load();
 
 /**
  * @brief configure hw options for DFPlayer
@@ -86,15 +83,9 @@ void dfplayer_cfg_load();
  * 
  * @param cfg 
  */
-void dfplayer_setup_device(JsonVariantConst cfg);
 
 /**
  * @brief configure playback options for player
  * 
  * @param cfg 
  */
-void dfplayer_setup_opt(JsonVariantConst cfg);
-
-void getset_dfplayer_device(Interface *interf, const JsonObject *data, const char* action);
-
-void getset_dfplayer_opt(Interface *interf, const JsonObject *data, const char* action);

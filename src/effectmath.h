@@ -149,7 +149,6 @@ namespace EffectMath {
     void drawSquareF(float x, float y, float leg, CRGB color, LedFB<CRGB> *fb);
 
 
-
     // ***************************
     // ***  Математические     ***
     // ***************************

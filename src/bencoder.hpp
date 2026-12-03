@@ -45,7 +45,7 @@
 #include "freertos/timers.h"
 
 #define BTN_EVENTS_CFG_JSIZE    4096
-#define ENCODER_SWITCH_MODES    3       // number of modes encoder could switch to (brightness, effects, mp3volume)
+#define ENCODER_SWITCH_MODES    2       // number of modes encoder could switch to (brightness, effects)
 
 struct ButtonAction {
     ESPButton::event_t e;

@@ -3074,7 +3074,6 @@ bool EffectLeapers::run(){
 }
 
 
-
 // ----------- Эффекты "Лавовая лампа" (c) obliterator
 EffectLiquidLamp::EffectLiquidLamp(LedFB<CRGB> *framebuffer) : EffectCalc(framebuffer) {
   // эта палитра создана под эффект
@@ -4969,7 +4968,6 @@ void EffectSnake::Snake::reset()
       i.x = i.y = 0;
     }
 }
-
 
 
 //------------ Эффект "Nexus"

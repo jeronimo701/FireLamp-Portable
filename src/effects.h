@@ -93,7 +93,6 @@ public:
 };
 
 
-
 //----- Эффект "Прыгающие Мячики"
 // перевод на субпиксельную графику kostyamat
 #define bballsGRAVITY          (-9.7f)               // Downward (negative) acceleration of gravity in m/s^2
@@ -617,7 +616,6 @@ private:
 
   ////ringHueShift[ringsCount]; // шаг градиета оттенка внутри кольца -8 - +8 случайное число
   ////ringHueShift2[ringsCount]; // обычная скорость переливания оттенка всего кольца -8 - +8 случайное число
-
 
 
   void ringsSet();

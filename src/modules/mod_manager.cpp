@@ -222,13 +222,11 @@ bool GenericGFXModule::getCanvas(){
 */
 
 
-
 // ****  Module Manager methods
 
 ModuleManager::~ModuleManager(){
   unsetHandlers();
 }
-
 
 
 void ModuleManager::setHandlers(){
@@ -520,8 +518,6 @@ void ModuleManager::_cmdEventHandler(esp_event_base_t base, int32_t id, void* da
 }
 
 
-
-
 // *** Running Text overlay 
 
 TextScrollerWgdt::TextScrollerWgdt() : GenericModuleProfiles(T_txtscroll) {
@@ -764,6 +760,3 @@ void TextScrollerWgdt::_getOpenWeather(){
   setInterval(_weathercfg.refresh);
   LOGD(T_txtscroll, printf, "Weather update: %s\n", pogoda.c_str());
 }
-
-
-

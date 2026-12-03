@@ -77,13 +77,11 @@ void set_ledstrip(Interface *interf, const JsonObject *data, const char* action)
  * @brief Set/get HUB75 configuration values
  * 
  */
-void set_hub75(Interface *interf, const JsonObject *data, const char* action);
 
 /**
  * @brief Set/get tm1637 configuration values
  * 
  */
-void getset_tm1637(Interface *interf, const JsonObject *data, const char* action);
 
 /**
  * @brief Get/Set other settings on page (прочие настройки, настройки эффектов)
@@ -130,7 +128,6 @@ void page_button_setup(Interface *interf, const JsonObject *data, const char* ac
  * @brief DFPlayer configuration page
  * 
  */
-void page_dfplayer_setup(Interface *interf, const JsonObject *data, const char* action);
 // DFPlayer get/set device form handler
 void getset_dfplayer_device(Interface *interf, const JsonObject *data, const char* action);
 // DFPlayer get/set options form handler

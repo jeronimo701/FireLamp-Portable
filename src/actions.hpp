@@ -119,7 +119,6 @@ template<typename T>
 void run_action(const String &key, const T& val);
 
 
-
 /**     IMPLEMENTATIONS FOLLOW        **/
 
 template<typename T>
@@ -218,5 +217,3 @@ void run_action(const String &key, const T& val) {
 
   embui.post(obj, true);                    // inject packet back into EmbUI action selector
 }
-
-

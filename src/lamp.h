@@ -165,7 +165,6 @@ private:
     uint32_t demoTime{DEFAULT_DEMO_TIMER};
 
 
-
 public:
     // c-tor
     Lamp();

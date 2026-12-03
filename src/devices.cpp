@@ -40,11 +40,11 @@ Copyright © 2023 Emil Muratov (vortigont)
 #include "interface.h"
 
 // TM1637 disaplay class
-#include "tm1637display.hpp"
+
 // ESPAsyncButton
 #include "bencoder.hpp"
 // DFPlayer
-#include "mp3player.h"
+
 
 #include "log.h"
 
@@ -52,7 +52,7 @@ Copyright © 2023 Emil Muratov (vortigont)
 // Device object placesholders
 
 // TM1637 display https://github.com/vortigont/TM1637/
-TMDisplay *tm1637 = nullptr;
+
 
 // GPIO button
 GPIOButton<ESPEventPolicy> *button = nullptr;
@@ -60,44 +60,7 @@ ButtonEventHandler *button_handler = nullptr;
 PCNT_Encoder *encoder = nullptr;
 
 // DFPlayer
-MP3PlayerController *mp3player = nullptr;
 
-void tm1637_setup(){
-  JsonDocument doc;
-  if (!embuifs::deserializeFile(doc, TCONST_fcfg_display) || !doc.containsKey(T_tm1637)) return;      // config is missing, bad or has no TM1637 data
-
-  JsonVariantConst cfg( doc[T_tm1637] );
-  tm1637_configure(cfg);
-}
-
-void tm1637_configure(JsonVariantConst cfg){
-  if (!cfg[T_enabled]){
-     // TM module disabled or config is invalid
-    if (tm1637){
-      delete tm1637;
-      tm1637 = nullptr;
-    }
-    return;
-  }
-
-  if (!tm1637){
-    // create TM1637 display object if it's pins are defined
-    int clk = cfg[T_CLK] | -1;
-    int dio = cfg[P_data] | -1;
-    if (clk != -1 && dio != -1){
-      //LOG(printf, "tm1637 using pins rx:%d, tx:%d\n", clk, dio);
-      tm1637 = new TMDisplay(clk, dio);
-      if (!tm1637) return;
-    }
-  }
-
-  tm1637->brightness(cfg[T_tm_brt_on], true);
-  tm1637->brightness(cfg[T_tm_brt_off], false);
-  tm1637->clk_12h = cfg[T_tm_12h];
-  tm1637->clk_lzero = cfg[T_tm_lzero];
-  tm1637->init();
-
-}
 
 // ========== Button
 
@@ -277,114 +240,3 @@ void getset_encoder_gpio(Interface *interf, const JsonObject *data, const char* 
 }
 
 // *** DFPlayer
-
-void dfplayer_cfg_load(){
-  JsonDocument doc;
-  if (!embuifs::deserializeFile(doc, T_dfplayer_cfg)) return;      // config is missing, bad
-
-  {
-    JsonVariantConst dev( doc[T_device] );
-    dfplayer_setup_device(dev);
-  }
-  JsonVariantConst opt( doc[T_opt] );
-  dfplayer_setup_opt(opt);
-}
-
-void dfplayer_setup_device(JsonVariantConst cfg){
-  if (!cfg[T_enabled]){
-     // player disabled or config is invalid
-    if (mp3player){
-      delete mp3player;
-      mp3player = nullptr;
-    }
-    return;
-  }
-  int rx = cfg[T_rx] | -1;
-  int tx = cfg[T_tx] | -1;
-
-  // create object instance if enabled
-  if (!mp3player){
-    // create DFPlayer object if it's pins are defined
-    if (rx != -1 && tx != -1){
-      //LOG(printf, "DFPlayer using pins rx:%d, tx:%d\n", rx, tx);
-      mp3player = new MP3PlayerController(MP3_SERIAL, static_cast<DfMp3Type>(cfg[T_type].as<int>()), cfg[T_timeout]);
-      if (!mp3player) return;
-      mp3player->begin(rx, tx);
-    }
-  } else {
-    // player object already exist, reconfigure it
-      mp3player->begin(rx, tx, static_cast<DfMp3Type>(cfg[T_type].as<int>()), cfg[T_timeout]);
-  }
-
-}
-
-void dfplayer_setup_opt(JsonVariantConst cfg){
-  if (!mp3player) return;
-
-  mp3player->setPlayEffects(cfg[T_eff_tracks]);
-  mp3player->setLoopEffects(cfg[T_eff_tracks_loop]);
-}
-
-void getset_dfplayer_device(Interface *interf, const JsonObject *data, const char* action){
-    {
-        JsonDocument doc;
-        if (!embuifs::deserializeFile(doc, T_dfplayer_cfg)) doc.clear();
-
-        // if this is a request with no data, then just provide existing configuration and quit
-        if (!data || !(*data).size()){
-            if (interf && doc.containsKey(T_device)){
-                interf->json_frame_value(doc[T_device]);
-                interf->json_frame_flush();
-            }
-            return;
-        }
-
-        JsonVariant dst = doc[T_device].isNull() ? doc[T_device].to<JsonObject>() : doc[T_device];
-
-        // copy keys to a destination object
-        for (JsonPair kvp : *data)
-            dst[kvp.key()] = kvp.value();
-
-        embuifs::serialize2file(doc, T_dfplayer_cfg);
-
-        JsonVariantConst cfg(dst);
-        // reconfig DFPlayer device
-        dfplayer_setup_device(cfg);
-        // need to apply options config also in case player was reenabled with previous config
-        cfg = doc[T_opt];
-        dfplayer_setup_opt(cfg);
-    }
-
-    if (interf) ui_page_setup_devices(interf, nullptr, NULL);
-}
-
-void getset_dfplayer_opt(Interface *interf, const JsonObject *data, const char* action){
-    {
-        JsonDocument doc;
-        if (!embuifs::deserializeFile(doc, T_dfplayer_cfg)) doc.clear();
-
-        // if this is a request with no data, then just provide existing configuration and quit
-        if (!data || !(*data).size()){
-            if (interf && doc.containsKey(T_opt)){
-                interf->json_frame_value(doc[T_opt]);
-                interf->json_frame_flush();
-            }
-            return;
-        }
-
-        JsonVariant dst = doc[T_opt].isNull() ? doc[T_opt].to<JsonObject>() : doc[T_opt];
-
-        // copy keys to a destination object
-        for (JsonPair kvp : *data)
-            dst[kvp.key()] = kvp.value();
-
-        embuifs::serialize2file(doc, T_dfplayer_cfg);
-
-        JsonVariantConst cfg(dst);
-        // reconfig DFPlayer device
-        dfplayer_setup_opt(cfg);
-    }
-
-    if (interf) ui_page_setup_devices(interf, nullptr, NULL);
-}
-

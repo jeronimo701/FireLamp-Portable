@@ -516,6 +516,7 @@ void EffectWorker::initDefault(const char *folder)
 
   // try to load effects index from FS, or default index from FW if FS index is missing or corrupted
   _load_eff_list_from_idx_file();
+  LOGI(T_EffWrkr, printf, "Available effects: %u entries (including blank)\n", effects.size());
 }
 
 void EffectWorker::removeConfig(const uint16_t nb, const char *folder)

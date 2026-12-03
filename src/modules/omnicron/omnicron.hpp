@@ -103,4 +103,3 @@ private:
 	void _task_remove(Interface *interf, const JsonObject *data, const char* action);
 
 };
-

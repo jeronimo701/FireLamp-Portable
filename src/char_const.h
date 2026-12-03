@@ -390,7 +390,6 @@ static constexpr const char* V_micNoise = "micNoise";
 static constexpr const char* V_micRdcLvl = "micnRdcLvl";
 
 
-
 // имена ключей конфигурации / акшены
 static constexpr const char* K_demo = "demo";
 static constexpr const char* A_dev_brightness = "dev_brightness";               // Scaled brightness value based on scale

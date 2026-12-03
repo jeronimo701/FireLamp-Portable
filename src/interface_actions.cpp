@@ -199,7 +199,7 @@ void set_ledstrip(Interface *interf, const JsonObject *data, const char* action)
         for (JsonPair kvp : *data)
             dst[kvp.key()] = kvp.value();
 
-        doc[T_display_type] = (*data)[T_display_type];   // move led type key to the root of the object
+        doc[T_display_type] = e2int(engine_t::ws2812);   // move led type key to the root of the object
         dst.remove(T_display_type);
 
         // save new led strip config to file
@@ -251,69 +251,6 @@ void set_ledstrip(Interface *interf, const JsonObject *data, const char* action)
 
 }
 
-
-void set_hub75(Interface *interf, const JsonObject *data, const char* action){
-    {
-        JsonDocument doc;
-        if (!embuifs::deserializeFile(doc, TCONST_fcfg_display)) doc.clear();
-
-        // if this is a request with no data, then just provide existing configuration and quit
-        if (!data || !(*data).size()){
-            if (interf){
-                interf->json_frame_value(doc[T_hub75]);
-                interf->json_frame_flush();
-            }
-            return;
-        }
-
-        JsonVariant dst = doc[T_hub75].isNull() ? doc[T_hub75].to<JsonObject>() : doc[T_hub75];
-
-        // copy keys to a destination object
-        for (JsonPair kvp : *data)
-            dst[kvp.key()] = kvp.value();
-
-        //doc[T_display_type] = e2int(engine_t::hub75);   // set engine to hub75
-        doc[T_display_type] = (*data)[T_display_type];    // move display type key to the root of the object
-        dst.remove(T_display_type);
-
-        // save new led strip config to file
-        embuifs::serialize2file(doc, TCONST_fcfg_display);
-    }
-
-    //if (display.get_engine_type() != engine_t::hub75){}
-    if (interf) basicui::page_system_settings(interf, nullptr, NULL);
-    run_action(ra::reboot);         // reboot in 5 sec
-}
-
-void getset_tm1637(Interface *interf, const JsonObject *data, const char* action){
-    {
-        JsonDocument doc;
-        if (!embuifs::deserializeFile(doc, TCONST_fcfg_display)) doc.clear();
-
-        // if this is a request with no data, then just provide existing configuration and quit
-        if (!data || !(*data).size()){
-            if (interf && doc.containsKey(T_tm1637)){
-                interf->json_frame_value(doc[T_tm1637]);
-                interf->json_frame_flush();
-            }
-            return;
-        }
-
-        JsonVariant dst = doc[T_tm1637].isNull() ? doc[T_tm1637].to<JsonObject>() : doc[T_tm1637];
-
-        // copy keys to a destination object
-        for (JsonPair kvp : *data)
-            dst[kvp.key()] = kvp.value();
-
-        embuifs::serialize2file(doc, TCONST_fcfg_display);
-
-        JsonVariantConst cfg(dst);
-        // reconfig the display
-        tm1637_configure(cfg);
-    }
-
-    if (interf) ui_page_setup_devices(interf, nullptr, NULL);
-}
 
 void getset_settings_other(Interface *interf, const JsonObject *data, const char* action){
 

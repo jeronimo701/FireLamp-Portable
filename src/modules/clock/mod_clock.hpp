@@ -192,4 +192,3 @@ public:
     void mkEmbUIpage(Interface *interf, const JsonObject *data, const char* action) override;
 
 };
-

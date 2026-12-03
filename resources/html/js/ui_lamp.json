@@ -1,353 +1,9 @@
 {
-  "type":"interface",
-  "version":22,
-  "descr":"FireLamp UI objects",
-
-  "settings":{
-    "hub75":{
-      "section":"display_hub75",
-      "label":"Параметры HUB75 панели",
-      "block":[
-        {
-          "id":"dtype",
-          "html":"hidden",
-          "value":1
-        },
-        {
-          "html":"comment",
-          "label":"Изменение параметров панели вызовет перезагрузку контроллера.<br>Подробнее о параметрах настройки см. <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-LED-%D0%B4%D0%B8%D1%81%D0%BF%D0%BB%D0%B5%D1%8F#hub75-api\" target=\"_blank\">WiKi</a>"
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"Размерность панели"
-        },
-        {
-          "section":"hub75_wh",
-          "line":true,
-          "block":[
-            {
-              "id":"width",
-              "html":"input",
-              "type":"number",
-              "label":"Ширина",
-              "min":32,
-              "step":32
-            },
-            {
-              "id":"height",
-              "html":"input",
-              "type":"number",
-              "label":"Высота",
-              "min":16,
-              "step":16
-            }
-          ]
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"GPIO данных цветности"
-        },
-        {
-          "section":"hub75_gpio_rgb1",
-          "line":true,
-          "block":[
-            {
-              "id":"R1",
-              "html":"input",
-              "type":"number",
-              "label":"R1",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"G1",
-              "html":"input",
-              "type":"number",
-              "label":"G1",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"B1",
-              "html":"input",
-              "type":"number",
-              "label":"B1",
-              "value":-1,
-              "min":-1,
-              "step":1
-            }
-          ]
-        },
-        {
-          "section":"hub75_gpio_rgb2",
-          "line":true,
-          "block":[
-                {
-              "id":"R2",
-              "html":"input",
-              "type":"number",
-              "label":"R2",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"G2",
-              "html":"input",
-              "type":"number",
-              "label":"G2",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"B2",
-              "html":"input",
-              "type":"number",
-              "label":"B2",
-              "value":-1,
-              "min":-1,
-              "step":1
-            }
-          ]
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"адресные GPIO"
-        },
-        {
-          "section":"hub75_gpio_abcde",
-          "line":true,
-          "block":[
-            {
-              "id":"A",
-              "html":"input",
-              "type":"number",
-              "label":"addr A",
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"B",
-              "html":"input",
-              "type":"number",
-              "label":"addr B",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"C",
-              "html":"input",
-              "type":"number",
-              "label":"addr C",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"D",
-              "html":"input",
-              "type":"number",
-              "label":"addr D",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"E",
-              "html":"input",
-              "type":"number",
-              "label":"addr E",
-              "value":-1,
-              "min":-1,
-              "step":1
-            }
-          ]
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"управляющие GPIO"
-        },
-        {
-          "section":"hub75_gpio_col",
-          "line":true,
-          "block":[
-            {
-              "id":"CLK",
-              "html":"input",
-              "type":"number",
-              "label":"Clock",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"OE",
-              "html":"input",
-              "type":"number",
-              "label":"OE",
-              "value":-1,
-              "min":-1,
-              "step":1
-            },
-            {
-              "id":"LAT",
-              "html":"input",
-              "type":"number",
-              "label":"Latch",
-              "value":-1,
-              "min":-1,
-              "step":1
-            }
-          ]
-        },
-        {
-          "html":"spacer"
-        },
-        {
-          "html":"comment",
-          "label":"параметры I2S DMA"
-        },
-        {
-          "section":"hub75_drv",
-          "line":true,
-          "block":[
-            {
-              "id":"clkphase",
-              "html":"input",
-              "label":"Фаза CLK",
-              "type":"checkbox"
-            },
-            {
-              "id":"driver",
-              "html":"select",
-              "value":0,
-              "label":"Драйвер",
-              "section":"options",
-              "block":[
-                {
-                  "value":0,
-                  "label":"Универсальный"
-                },
-                {
-                  "value":1,
-                  "label":"FM6124"
-                },
-                {
-                  "value":2,
-                  "label":"FM6126A"
-                },
-                {
-                  "value":3,
-                  "label":"ICN2038S"
-                },
-                {
-                  "value":4,
-                  "label":"MBI5124"
-                },
-                {
-                  "value":5,
-                  "label":"SM5266P"
-                },
-                {
-                  "value":6,
-                  "label":"DP3246_SM5368"
-                }
-              ]
-            },
-            {
-              "id":"clkrate",
-              "html":"select",
-              "value":8000000,
-              "label":"Частота Clk",
-              "section":"options",
-              "block":[
-                {
-                  "value":8000000,
-                  "label":"8 МГц"
-                },
-                {
-                  "value":10000000,
-                  "label":"10 МГц"
-                },
-                {
-                  "value":15000000,
-                  "label":"15 МГц"
-                },
-                {
-                  "value":20000000,
-                  "label":"20 МГц"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "section":"hub75_etc",
-          "line":true,
-          "block":[
-            {
-              "id":"colordpth",
-              "html":"input",
-              "type":"number",
-              "label":"Глубина цвета, бит",
-              "value":6,
-              "min":3,
-              "max":8,
-              "step":1
-            },
-            {
-              "id":"minrr",
-              "html":"input",
-              "type":"number",
-              "label":"мин частота обновления, Hz",
-              "min":60,
-              "value":60,
-              "step":1
-            },
-            {
-              "id":"latblank",
-              "html":"input",
-              "type":"number",
-              "label":"затенение LAT",
-              "value":2,
-              "min":1,
-              "max":4,
-              "step":1
-            }
-          ]
-        },
-        {
-          "id":"display_hub75",
-          "html":"button",
-          "type":1,
-          "label":"🖫 Сохранить"
-        },
-        {
-          "id":"ui_page_settings",
-          "html":"button",
-          "color": "green",
-          "type":0,
-          "label":"🔙 Выход"
-        }
-      ]
-    },
-    "ws2812":{
+  "type": "interface",
+  "version": 22,
+  "descr": "FireLamp UI objects",
+  "settings": {
+    "ws2812": {
       "section": "display_ws2812",
       "label": "Параметры адресной ленты",
       "block": [
@@ -361,35 +17,35 @@
           "label": "Подробнее о параметрах настройки см. <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-LED-%D0%B4%D0%B8%D1%81%D0%BF%D0%BB%D0%B5%D1%8F\" target=\"_blank\">WiKi</a><br>Смена gpio вызовет перезагрузку."
         },
         {
-          "id":"col_order",
-          "html":"select",
-          "value":2,
-          "label":"RGB Color order",
-          "section":"options",
-          "block":[
+          "id": "col_order",
+          "html": "select",
+          "value": 2,
+          "label": "RGB Color order",
+          "section": "options",
+          "block": [
             {
-              "value":0,
-              "label":"RGB"
+              "value": 0,
+              "label": "RGB"
             },
             {
-              "value":1,
-              "label":"RBG"
+              "value": 1,
+              "label": "RBG"
             },
             {
-              "value":2,
-              "label":"GRB"
+              "value": 2,
+              "label": "GRB"
             },
             {
-              "value":3,
-              "label":"GBR"
+              "value": 3,
+              "label": "GBR"
             },
             {
-              "value":4,
-              "label":"BRG"
+              "value": 4,
+              "label": "BRG"
             },
             {
-              "value":5,
-              "label":"BGR"
+              "value": 5,
+              "label": "BGR"
             }
           ]
         },
@@ -565,115 +221,27 @@
         }
       ]
     },
-    "tm1637":{
-      "section":"set_display_tm1637",
+    "button": {
+      "section": "set_button",
       "main": true,
-      "label":"Параметры дисплея TM1637",
-      "block":[
+      "label": "Настройка кнопки / энкодера",
+      "block": [
         {
-          "id":"enabled",
-          "html":"input",
-          "label":"Активировать дисплей TM1637",
-          "type":"checkbox"
-        },
-        {
-          "section": "gpio",
-          "line": true,
-          "block": [
-            {
-              "id": "CLK",
-              "html": "input",
-              "value": -1,
-              "type": "number",
-              "label": "Clk gpio",
-              "min": -1,
-              "step": 1
-            },
-            {
-              "id": "data",
-              "html": "input",
-              "value": -1,
-              "type": "number",
-              "label": "DIO gpio",
-              "min": -1,
-              "step": 1
-            }
-          ]
-        },
-        {
-          "id": "brtOn",
-          "html": "input",
-          "type": "range",
-          "value": 5,
-          "min": 1,
-          "max": 7,
-          "step": 1,
-          "label": "Яркость"
-        },
-        {
-          "id": "brtOff",
-          "html": "input",
-          "type": "range",
-          "value": 1,
-          "min": 0,
-          "max": 7,
-          "step": 1,
-          "label": "Яркость при выключенной лампе (0 - погасить)"
-        },
-        {
-          "section": "opts",
-          "line": true,
-          "block": [
-            {
-              "id":"clk12h",
-              "html":"input",
-              "label":"12-часовой формат отображения",
-              "type":"checkbox"
-            },
-            {
-              "id":"lzero",
-              "html":"input",
-              "label":"Отображать ведущий 0 в часах",
-              "type":"checkbox"
-            }
-          ]
-        },
-        {
-          "id": "set_display_tm1637",
-          "html": "button",
-          "type": 1,
-          "color": "green",
-          "label": "🖫 Сохранить"
-        },
-        {
-          "id": "ui_page_settings",
-          "html": "button",
-          "type": 0,
-          "label": "🔙 Выход"
-        }
-      ]
-    },
-    "button":{
-      "section":"set_button",
-      "main": true,
-      "label":"Настройка кнопки / энкодера",
-      "block":[
-        {
-          "html":"comment",
-          "label":"Параметры настройки см. в <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5\">WiKi</a>"
+          "html": "comment",
+          "label": "Параметры настройки см. в <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5\">WiKi</a>"
         },
         {
           "html": "comment",
           "label": "После сохранения изменений <b>перезагрузите</b> контроллер!"
         },
         {
-          "html":"spacer"
+          "html": "spacer"
         },
         {
           "section": "set_button_block",
           "label": "Подключение кнопки",
           "hidden": true,
-          "block":[
+          "block": [
             {
               "section": "set_button_gpio",
               "block": [
@@ -682,22 +250,22 @@
                   "line": true,
                   "block": [
                     {
-                      "id":"enabled",
-                      "html":"input",
-                      "label":"Активировать кнопку",
-                      "type":"checkbox"
+                      "id": "enabled",
+                      "html": "input",
+                      "label": "Активировать кнопку",
+                      "type": "checkbox"
                     },
                     {
-                      "id":"encoder",
-                      "html":"input",
-                      "label":"кнопка энкодера",
-                      "type":"checkbox"
+                      "id": "encoder",
+                      "html": "input",
+                      "label": "кнопка энкодера",
+                      "type": "checkbox"
                     }
                   ]
                 },
                 {
                   "id": "gpio",
-                  "html":"input",
+                  "html": "input",
                   "value": -1,
                   "type": "number",
                   "label": "GPIO pin",
@@ -709,16 +277,16 @@
                   "line": true,
                   "block": [
                     {
-                      "id":"logicL",
-                      "html":"input",
-                      "label":"логический уровень HIGH",
-                      "type":"checkbox"
+                      "id": "logicL",
+                      "html": "input",
+                      "label": "логический уровень HIGH",
+                      "type": "checkbox"
                     },
                     {
-                      "id":"debounce",
-                      "html":"input",
-                      "label":"Антидребезг",
-                      "type":"checkbox"
+                      "id": "debounce",
+                      "html": "input",
+                      "label": "Антидребезг",
+                      "type": "checkbox"
                     }
                   ]
                 },
@@ -727,8 +295,8 @@
                   "line": true,
                   "block": [
                     {
-                      "id":"lpresst",
-                      "html":"input",
+                      "id": "lpresst",
+                      "html": "input",
                       "value": 750,
                       "type": "number",
                       "label": "Long press time, ms",
@@ -736,8 +304,8 @@
                       "step": 50
                     },
                     {
-                      "id":"mclickt",
-                      "html":"input",
+                      "id": "mclickt",
+                      "html": "input",
                       "value": 350,
                       "type": "number",
                       "label": "Multi Click time, ms",
@@ -761,15 +329,15 @@
           "section": "set_encoder_block",
           "label": "Подключение энкодера",
           "hidden": true,
-          "block":[
+          "block": [
             {
               "section": "set_encoder_gpio",
               "block": [
                 {
-                  "id":"Active",
-                  "html":"input",
-                  "label":"Активировать энкодер",
-                  "type":"checkbox"
+                  "id": "Active",
+                  "html": "input",
+                  "label": "Активировать энкодер",
+                  "type": "checkbox"
                 },
                 {
                   "section": "encgpio",
@@ -777,7 +345,7 @@
                   "block": [
                     {
                       "id": "A",
-                      "html":"input",
+                      "html": "input",
                       "value": -1,
                       "type": "number",
                       "label": "GPIO A",
@@ -786,7 +354,7 @@
                     },
                     {
                       "id": "B",
-                      "html":"input",
+                      "html": "input",
                       "value": -1,
                       "type": "number",
                       "label": "GPIO B",
@@ -800,30 +368,30 @@
                   "line": true,
                   "block": [
                     {
-                      "id":"pull",
-                      "html":"input",
-                      "label":"подтяжка к Vcc",
+                      "id": "pull",
+                      "html": "input",
+                      "label": "подтяжка к Vcc",
                       "value": true,
-                      "type":"checkbox"
+                      "type": "checkbox"
                     },
                     {
-                      "id":"enctype",
-                      "html":"select",
-                      "value":2,
-                      "label":"Тип энкодера",
-                      "section":"options",
-                      "block":[
+                      "id": "enctype",
+                      "html": "select",
+                      "value": 2,
+                      "label": "Тип энкодера",
+                      "section": "options",
+                      "block": [
                         {
-                          "value":1,
-                          "label":"Single Edge"
+                          "value": 1,
+                          "label": "Single Edge"
                         },
                         {
-                          "value":2,
-                          "label":"Half-Quad"
+                          "value": 2,
+                          "label": "Half-Quad"
                         },
                         {
-                          "value":4,
-                          "label":"Full-Quad"
+                          "value": 4,
+                          "label": "Full-Quad"
                         }
                       ]
                     }
@@ -844,10 +412,10 @@
           "section": "set_button_block2",
           "label": "Button Events",
           "hidden": true,
-          "block":[
+          "block": [
             {
-              "section":"button_events_list",
-              "block":[]
+              "section": "button_events_list",
+              "block": []
             }
           ]
         },
@@ -859,140 +427,7 @@
         }
       ]
     },
-    "dfplayer":{
-      "section":"set_dfplayer",
-      "main": true,
-      "label":"🔊 Параметры MP3 DFPlayer",
-      "block":[
-        {
-          "section": "set_dfplayer_device",
-          "label": "DFPlayer device",
-          "hidden": true,
-          "block":[
-            {
-              "section": "dfdev01",
-              "line": true,
-              "block": [
-                {
-                  "id":"enabled",
-                  "html":"input",
-                  "label":"Enable DFPlayer",
-                  "type":"checkbox"
-                },
-                {
-                  "id":"driver",
-                  "html":"select",
-                  "value":0,
-                  "label":"Chip model",
-                  "section":"options",
-                  "block":[
-                    {
-                      "value":0,
-                      "label":"Generic DFPlayer"
-                    },
-                    {
-                      "value":1,
-                      "label":"No Ack models"
-                    },
-                    {
-                      "value":2,
-                      "label":"No checksum models"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "section": "dfdev02",
-              "line": true,
-              "block": [
-                {
-                  "id": "rx",
-                  "html":"input",
-                  "value": -1,
-                  "type": "number",
-                  "label": "GPIO RX",
-                  "min": -1,
-                  "step": 1
-                },
-                {
-                  "id": "timeout",
-                  "html":"input",
-                  "value": 900,
-                  "type": "number",
-                  "label": "Ack timeout, ms",
-                  "min": 100,
-                  "max": 2000,
-                  "step": 50
-                },
-                {
-                  "id": "tx",
-                  "html":"input",
-                  "value": -1,
-                  "type": "number",
-                  "label": "GPIO TX",
-                  "min": -1,
-                  "step": 1
-                }
-              ]
-            },
-            {
-              "id": "set_dfplayer_device",
-              "html": "button",
-              "type": 1,
-              "color": "green",
-              "label": "🖫 Сохранить"
-            },
-            {
-              "id": "ui_page_settings",
-              "html": "button",
-              "type": 0,
-              "label": "🔙 Выход"
-            }
-          ]
-        },
-        {
-          "section": "set_dfplayer_opt",
-          "label": "Функции DFPlayer",
-          "hidden": true,
-          "block":[
-            {
-              "section": "dffunc01",
-              "line": true,
-              "block": [
-                {
-                  "id":"eff_tracks",
-                  "html":"input",
-                  "label":"Effects sounds",
-                  "type":"checkbox"
-                },
-                {
-                  "id":"eff_tracks_loop",
-                  "html":"input",
-                  "label":"Loop Effects",
-                  "type":"checkbox"
-                }
-              ]
-            },
-            {
-              "id": "set_dfplayer_opt",
-              "html": "button",
-              "type": 1,
-              "color": "green",
-              "label": "🖫 Сохранить"
-            },
-            {
-              "id": "ui_page_settings",
-              "html": "button",
-              "type": 0,
-              "label": "🔙 Выход"
-            }
-
-          ]
-        }
-      ]
-    },
-    "otheropts":{
+    "otheropts": {
       "section": "set_other",
       "label": "Параметры",
       "main": true,
@@ -1083,28 +518,27 @@
           "id": "ui_page_settings",
           "html": "button",
           "color": "green",
-          "type":0,
+          "type": 0,
           "label": "🔙 Выход"
         }
       ]
     }
   },
-
-  "pages":{
-    "modules_list":{
-      "section":"modules",
-      "label":"🏗 Модули",
-      "main":true,
-      "block":[
+  "pages": {
+    "modules_list": {
+      "section": "modules",
+      "label": "🏗 Модули",
+      "main": true,
+      "block": [
         {
-          "section":"clock",
-          "line":true,
-          "block":[
+          "section": "clock",
+          "line": true,
+          "block": [
             {
-              "id":"set_modstate_clock",
-              "html":"input",
-              "label":"🕰 Часы поверх эффекта",
-              "type":"checkbox",
+              "id": "set_modstate_clock",
+              "html": "input",
+              "label": "🕰 Часы поверх эффекта",
+              "type": "checkbox",
               "onChange": true
             },
             {
@@ -1116,14 +550,14 @@
           ]
         },
         {
-          "section":"alrmclock",
-          "line":true,
-          "block":[
+          "section": "alrmclock",
+          "line": true,
+          "block": [
             {
-              "id":"set_modstate_alrmclock",
-              "html":"input",
-              "label":"⏰ Будильник/Кукушка",
-              "type":"checkbox",
+              "id": "set_modstate_alrmclock",
+              "html": "input",
+              "label": "⏰ Будильник/Кукушка",
+              "type": "checkbox",
               "onChange": true
             },
             {
@@ -1135,14 +569,14 @@
           ]
         },
         {
-          "section":"txtscroll",
-          "line":true,
-          "block":[
+          "section": "txtscroll",
+          "line": true,
+          "block": [
             {
-              "id":"set_modstate_txtscroll",
-              "html":"input",
-              "label":"🔤 Слой бегущей строки",
-              "type":"checkbox",
+              "id": "set_modstate_txtscroll",
+              "html": "input",
+              "label": "🔤 Слой бегущей строки",
+              "type": "checkbox",
               "onChange": true
             },
             {
@@ -1154,14 +588,14 @@
           ]
         },
         {
-          "section":"omnicron",
-          "line":true,
-          "block":[
+          "section": "omnicron",
+          "line": true,
+          "block": [
             {
-              "id":"set_modstate_omnicron",
-              "html":"input",
-              "label":"📅⏱ Планировщик OmniCron",
-              "type":"checkbox",
+              "id": "set_modstate_omnicron",
+              "html": "input",
+              "label": "📅⏱ Планировщик OmniCron",
+              "type": "checkbox",
               "onChange": true
             },
             {
@@ -1174,23 +608,23 @@
         }
       ]
     },
-    "module":{
-      "clock":{
-        "section":"set_modcfg_clock",
-        "label":"🕓 Часы поверх эффекта",
-        "main":true,
-        "block":[
+    "module": {
+      "clock": {
+        "section": "set_modcfg_clock",
+        "label": "🕓 Часы поверх эффекта",
+        "main": true,
+        "block": [
           {
-            "html":"comment",
-            "label":"Параметры настройки см. в <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%92%D0%B8%D0%B4%D0%B6%D0%B5%D1%82-%D1%87%D0%B0%D1%81%D1%8B\">WiKi</a>"
+            "html": "comment",
+            "label": "Параметры настройки см. в <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%92%D0%B8%D0%B4%D0%B6%D0%B5%D1%82-%D1%87%D0%B0%D1%81%D1%8B\">WiKi</a>"
           },
           {
-            "section":"profile_selector",
-            "label":"Профиль",
-            "block":[
+            "section": "profile_selector",
+            "label": "Профиль",
+            "block": [
               {
                 "id": "set_modpreset_clock",
-                "html":"input",
+                "html": "input",
                 "type": "number",
                 "onChange": true,
                 "label": "Профиль настроек",
@@ -1202,34 +636,34 @@
             ]
           },
           {
-            "section":"mod_clock_time",
-            "label":"Часы",
-            "block":[
+            "section": "mod_clock_time",
+            "label": "Часы",
+            "block": [
               {
-                "section":"clk_flags",
-                "line":true,
-                "block":[
+                "section": "clk_flags",
+                "line": true,
+                "block": [
                   {
-                    "id":"seconds",
-                    "html":"input",
-                    "label":"Отображать секунды",
-                    "type":"checkbox"
+                    "id": "seconds",
+                    "html": "input",
+                    "label": "Отображать секунды",
+                    "type": "checkbox"
                   },
                   {
-                    "id":"clk12h",
-                    "html":"input",
-                    "label":"12-часовой формат",
-                    "type":"checkbox"
+                    "id": "clk12h",
+                    "html": "input",
+                    "label": "12-часовой формат",
+                    "type": "checkbox"
                   }
                 ]
               },
               {
-                "section":"clk_dim",
-                "line":true,
-                "block":[
+                "section": "clk_dim",
+                "line": true,
+                "block": [
                   {
                     "id": "x1pos",
-                    "html":"input",
+                    "html": "input",
                     "value": 0,
                     "type": "number",
                     "label": "↦ Позиция X",
@@ -1238,7 +672,7 @@
                   },
                   {
                     "id": "y1pos",
-                    "html":"input",
+                    "html": "input",
                     "value": 15,
                     "type": "number",
                     "label": "↧ Позиция Y",
@@ -1247,7 +681,7 @@
                   },
                   {
                     "id": "clkw",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "⇱⇲ Ширина поля",
                     "min": 8,
@@ -1255,7 +689,7 @@
                   },
                   {
                     "id": "clkh",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "⇱⇲ Высота поля",
                     "min": 4,
@@ -1264,19 +698,19 @@
                 ]
               },
               {
-                "section":"clk_offset",
-                "line":true,
-                "block":[
+                "section": "clk_offset",
+                "line": true,
+                "block": [
                   {
                     "id": "x1offset",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "⍈ смещение X",
                     "step": 1
                   },
                   {
                     "id": "y1offset",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "⍗ Смещение Y",
                     "step": 1
@@ -1284,88 +718,217 @@
                 ]
               },
               {
-                "section":"clk_fonts",
-                "line":true,
-                "block":[
+                "section": "clk_fonts",
+                "line": true,
+                "block": [
                   {
-                    "id":"font1",
-                    "html":"select",
-                    "value":5,
-                    "label":"Шрифт часов",
-                    "section":"options",
-                    "block":[
-                      { "value":0, "label":"5x8 Сyrillic" },
-                      { "value":1, "label":"8x13 Сyrillic" },
-                      { "value":2, "label":"16x16 Unifont Cyrillic" },
-                      { "value":3, "label":"14x14 Fewture (dgt)" },
-                      { "value":4, "label":"7x14 Bold (dgt)" },
-                      { "value":5, "label":"3x7 Tiny Simon (lat)" },
-                      { "value":6, "label":"13x13 doomalpha04(lat)" },
-                      { "value":7, "label":"15x16 greenbloodserif2(lat)" },
-                      { "value":8, "label":"freedoomr25 (lat)" },
-                      { "value":9, "label":"logisoso20 (dgt)" },
-                      { "value":10, "label":"logisoso42 (dgt)" },
-                      { "value":11, "label":"Mystery Quest 32 (dgt)" },
-                      { "value":12, "label":"Mystery Quest 48 (dgt)" },
-                      { "value":13, "label":"maniac(lat) (dgt)" },
-                      { "value":14, "label":"lucasarts_scumm (dgt)" },
-                      { "value":15, "label":"Bubble (dgt)" },
-                      { "value":16, "label":"moosenooks (lat)" },
-                      { "value":17, "label":"osr29 (dgt)" },
-                      { "value":18, "label":"osb21_tn (dgt)" },
-                      { "value":19, "label":"osb29 (dgt)" }
+                    "id": "font1",
+                    "html": "select",
+                    "value": 5,
+                    "label": "Шрифт часов",
+                    "section": "options",
+                    "block": [
+                      {
+                        "value": 0,
+                        "label": "5x8 Сyrillic"
+                      },
+                      {
+                        "value": 1,
+                        "label": "8x13 Сyrillic"
+                      },
+                      {
+                        "value": 2,
+                        "label": "16x16 Unifont Cyrillic"
+                      },
+                      {
+                        "value": 3,
+                        "label": "14x14 Fewture (dgt)"
+                      },
+                      {
+                        "value": 4,
+                        "label": "7x14 Bold (dgt)"
+                      },
+                      {
+                        "value": 5,
+                        "label": "3x7 Tiny Simon (lat)"
+                      },
+                      {
+                        "value": 6,
+                        "label": "13x13 doomalpha04(lat)"
+                      },
+                      {
+                        "value": 7,
+                        "label": "15x16 greenbloodserif2(lat)"
+                      },
+                      {
+                        "value": 8,
+                        "label": "freedoomr25 (lat)"
+                      },
+                      {
+                        "value": 9,
+                        "label": "logisoso20 (dgt)"
+                      },
+                      {
+                        "value": 10,
+                        "label": "logisoso42 (dgt)"
+                      },
+                      {
+                        "value": 11,
+                        "label": "Mystery Quest 32 (dgt)"
+                      },
+                      {
+                        "value": 12,
+                        "label": "Mystery Quest 48 (dgt)"
+                      },
+                      {
+                        "value": 13,
+                        "label": "maniac(lat) (dgt)"
+                      },
+                      {
+                        "value": 14,
+                        "label": "lucasarts_scumm (dgt)"
+                      },
+                      {
+                        "value": 15,
+                        "label": "Bubble (dgt)"
+                      },
+                      {
+                        "value": 16,
+                        "label": "moosenooks (lat)"
+                      },
+                      {
+                        "value": 17,
+                        "label": "osr29 (dgt)"
+                      },
+                      {
+                        "value": 18,
+                        "label": "osb21_tn (dgt)"
+                      },
+                      {
+                        "value": 19,
+                        "label": "osb29 (dgt)"
+                      }
                     ]
                   },
                   {
-                    "id":"font2",
-                    "html":"select",
-                    "value":5,
-                    "label":"Шрифт секунд",
-                    "section":"options",
-                    "block":[
-                      { "value":0, "label":"5x8 Сyrillic" },
-                      { "value":1, "label":"8x13 Сyrillic" },
-                      { "value":2, "label":"16x16 Unifont Cyrillic" },
-                      { "value":3, "label":"14x14 Fewture (dgt)" },
-                      { "value":4, "label":"7x14 Bold (dgt)" },
-                      { "value":5, "label":"3x7 Tiny Simon (lat)" },
-                      { "value":6, "label":"13x13 doomalpha04(lat)" },
-                      { "value":7, "label":"15x16 greenbloodserif2(lat)" },
-                      { "value":8, "label":"freedoomr25 (lat)" },
-                      { "value":9, "label":"logisoso20 (dgt)" },
-                      { "value":10, "label":"logisoso42 (dgt)" },
-                      { "value":11, "label":"Mystery Quest 32 (dgt)" },
-                      { "value":12, "label":"Mystery Quest 48 (dgt)" },
-                      { "value":13, "label":"maniac(lat) (dgt)" },
-                      { "value":14, "label":"lucasarts_scumm (dgt)" },
-                      { "value":15, "label":"Bubble (dgt)" },
-                      { "value":16, "label":"moosenooks (lat)" },
-                      { "value":17, "label":"osr29 (dgt)" },
-                      { "value":18, "label":"osb21_tn (dgt)" },
-                      { "value":19, "label":"osb29 (dgt)" }
+                    "id": "font2",
+                    "html": "select",
+                    "value": 5,
+                    "label": "Шрифт секунд",
+                    "section": "options",
+                    "block": [
+                      {
+                        "value": 0,
+                        "label": "5x8 Сyrillic"
+                      },
+                      {
+                        "value": 1,
+                        "label": "8x13 Сyrillic"
+                      },
+                      {
+                        "value": 2,
+                        "label": "16x16 Unifont Cyrillic"
+                      },
+                      {
+                        "value": 3,
+                        "label": "14x14 Fewture (dgt)"
+                      },
+                      {
+                        "value": 4,
+                        "label": "7x14 Bold (dgt)"
+                      },
+                      {
+                        "value": 5,
+                        "label": "3x7 Tiny Simon (lat)"
+                      },
+                      {
+                        "value": 6,
+                        "label": "13x13 doomalpha04(lat)"
+                      },
+                      {
+                        "value": 7,
+                        "label": "15x16 greenbloodserif2(lat)"
+                      },
+                      {
+                        "value": 8,
+                        "label": "freedoomr25 (lat)"
+                      },
+                      {
+                        "value": 9,
+                        "label": "logisoso20 (dgt)"
+                      },
+                      {
+                        "value": 10,
+                        "label": "logisoso42 (dgt)"
+                      },
+                      {
+                        "value": 11,
+                        "label": "Mystery Quest 32 (dgt)"
+                      },
+                      {
+                        "value": 12,
+                        "label": "Mystery Quest 48 (dgt)"
+                      },
+                      {
+                        "value": 13,
+                        "label": "maniac(lat) (dgt)"
+                      },
+                      {
+                        "value": 14,
+                        "label": "lucasarts_scumm (dgt)"
+                      },
+                      {
+                        "value": 15,
+                        "label": "Bubble (dgt)"
+                      },
+                      {
+                        "value": 16,
+                        "label": "moosenooks (lat)"
+                      },
+                      {
+                        "value": 17,
+                        "label": "osr29 (dgt)"
+                      },
+                      {
+                        "value": 18,
+                        "label": "osb21_tn (dgt)"
+                      },
+                      {
+                        "value": 19,
+                        "label": "osb29 (dgt)"
+                      }
                     ]
                   }
                 ]
               },
               {
-                "id":"mixer",
-                "html":"select",
-                "value":0,
-                "label":"Алгоритм наложения",
-                "section":"options",
-                "block":[
-                  { "value":0, "label":"Затенение фона" },
-                  { "value":1, "label":"Альфа прозрачность" },
-                  { "value":2, "label":"Цветовая маска"}
+                "id": "mixer",
+                "html": "select",
+                "value": 0,
+                "label": "Алгоритм наложения",
+                "section": "options",
+                "block": [
+                  {
+                    "value": 0,
+                    "label": "Затенение фона"
+                  },
+                  {
+                    "value": 1,
+                    "label": "Альфа прозрачность"
+                  },
+                  {
+                    "value": 2,
+                    "label": "Цветовая маска"
+                  }
                 ]
               },
               {
-                "section":"clk_colors",
-                "line":true,
-                "block":[
+                "section": "clk_colors",
+                "line": true,
+                "block": [
                   {
                     "id": "color1",
-                    "html":"input",
+                    "html": "input",
                     "value": 54000,
                     "type": "number",
                     "label": "Цвет текста (565)",
@@ -1373,21 +936,21 @@
                   },
                   {
                     "id": "color2",
-                    "html":"input",
+                    "html": "input",
                     "value": 4430,
                     "type": "number",
                     "label": "Цвет фона (565)",
                     "min": 0
-                  }        
+                  }
                 ]
               },
               {
-                "section":"clk_alpha",
-                "line":true,
-                "block":[
+                "section": "clk_alpha",
+                "line": true,
+                "block": [
                   {
                     "id": "alpha_t",
-                    "html":"input",
+                    "html": "input",
                     "value": 64,
                     "type": "number",
                     "label": "Прозрачность текста",
@@ -1397,7 +960,7 @@
                   },
                   {
                     "id": "alpha_b",
-                    "html":"input",
+                    "html": "input",
                     "value": 10,
                     "type": "number",
                     "label": "Прозрачность фона",
@@ -1409,7 +972,7 @@
               },
               {
                 "id": "eff_idx",
-                "html":"input",
+                "html": "input",
                 "value": -1,
                 "type": "number",
                 "label": "Включить эффект № (-1 оставить текущий)",
@@ -1420,57 +983,117 @@
             ]
           },
           {
-            "section":"mod_clock_date",
-            "label":"Календарь",
-            "block":[
+            "section": "mod_clock_date",
+            "label": "Календарь",
+            "block": [
               {
-                "id":"date",
-                "html":"input",
-                "label":"Отображать дату",
-                "type":"checkbox"
+                "id": "date",
+                "html": "input",
+                "label": "Отображать дату",
+                "type": "checkbox"
               },
               {
-                "id":"datefmt",
-                "html":"input",
-                "label":"<a href=\"https://en.cppreference.com/w/cpp/chrono/c/strftime\" target=\"_blank\">Формат даты</a>",
-                "type":"text"
+                "id": "datefmt",
+                "html": "input",
+                "label": "<a href=\"https://en.cppreference.com/w/cpp/chrono/c/strftime\" target=\"_blank\">Формат даты</a>",
+                "type": "text"
               },
               {
-                "id":"font3",
-                "html":"select",
-                "value":5,
-                "label":"Шрифт",
-                "section":"options",
-                "block":[
-                  { "value":0, "label":"5x8 Сyrillic" },
-                  { "value":1, "label":"8x13 Сyrillic" },
-                  { "value":2, "label":"16x16 Unifont Cyrillic" },
-                  { "value":3, "label":"14x14 Fewture (dgt)" },
-                  { "value":4, "label":"7x14 Bold (dgt)" },
-                  { "value":5, "label":"3x7 Tiny Simon (lat)" },
-                  { "value":6, "label":"13x13 doomalpha04(lat)" },
-                  { "value":7, "label":"15x16 greenbloodserif2(lat)" },
-                  { "value":8, "label":"freedoomr25 (lat)" },
-                  { "value":9, "label":"logisoso20 (dgt)" },
-                  { "value":10, "label":"logisoso42 (dgt)" },
-                  { "value":11, "label":"Mystery Quest 32 (dgt)" },
-                  { "value":12, "label":"Mystery Quest 48 (dgt)" },
-                  { "value":13, "label":"maniac(lat) (dgt)" },
-                  { "value":14, "label":"lucasarts_scumm (dgt)" },
-                  { "value":15, "label":"Bubble (dgt)" },
-                  { "value":16, "label":"moosenooks (lat)" },
-                  { "value":17, "label":"osr29 (dgt)" },
-                  { "value":18, "label":"osb21_tn (dgt)" },
-                  { "value":19, "label":"osb29 (dgt)" }
+                "id": "font3",
+                "html": "select",
+                "value": 5,
+                "label": "Шрифт",
+                "section": "options",
+                "block": [
+                  {
+                    "value": 0,
+                    "label": "5x8 Сyrillic"
+                  },
+                  {
+                    "value": 1,
+                    "label": "8x13 Сyrillic"
+                  },
+                  {
+                    "value": 2,
+                    "label": "16x16 Unifont Cyrillic"
+                  },
+                  {
+                    "value": 3,
+                    "label": "14x14 Fewture (dgt)"
+                  },
+                  {
+                    "value": 4,
+                    "label": "7x14 Bold (dgt)"
+                  },
+                  {
+                    "value": 5,
+                    "label": "3x7 Tiny Simon (lat)"
+                  },
+                  {
+                    "value": 6,
+                    "label": "13x13 doomalpha04(lat)"
+                  },
+                  {
+                    "value": 7,
+                    "label": "15x16 greenbloodserif2(lat)"
+                  },
+                  {
+                    "value": 8,
+                    "label": "freedoomr25 (lat)"
+                  },
+                  {
+                    "value": 9,
+                    "label": "logisoso20 (dgt)"
+                  },
+                  {
+                    "value": 10,
+                    "label": "logisoso42 (dgt)"
+                  },
+                  {
+                    "value": 11,
+                    "label": "Mystery Quest 32 (dgt)"
+                  },
+                  {
+                    "value": 12,
+                    "label": "Mystery Quest 48 (dgt)"
+                  },
+                  {
+                    "value": 13,
+                    "label": "maniac(lat) (dgt)"
+                  },
+                  {
+                    "value": 14,
+                    "label": "lucasarts_scumm (dgt)"
+                  },
+                  {
+                    "value": 15,
+                    "label": "Bubble (dgt)"
+                  },
+                  {
+                    "value": 16,
+                    "label": "moosenooks (lat)"
+                  },
+                  {
+                    "value": 17,
+                    "label": "osr29 (dgt)"
+                  },
+                  {
+                    "value": 18,
+                    "label": "osb21_tn (dgt)"
+                  },
+                  {
+                    "value": 19,
+                    "label": "osb29 (dgt)"
+                  }
                 ]
               },
               {
-                "section":"date_fonts",
-                "line":true,
-                "block":[
+                "section": "date_fonts",
+                "line": true,
+                "block": [
                   {
                     "id": "color3",
-                    "html":"input",
+                    "html": "input",
                     "value": 54000,
                     "type": "number",
                     "label": "Цвет 565",
@@ -1478,7 +1101,7 @@
                   },
                   {
                     "id": "alpha_b2",
-                    "html":"input",
+                    "html": "input",
                     "value": 128,
                     "type": "number",
                     "label": "затенение фона",
@@ -1488,12 +1111,12 @@
                 ]
               },
               {
-                "section":"date_pos",
-                "line":true,
-                "block":[
+                "section": "date_pos",
+                "line": true,
+                "block": [
                   {
                     "id": "x2pos",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "Позиция X",
                     "min": 0,
@@ -1501,7 +1124,7 @@
                   },
                   {
                     "id": "y2pos",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "Позиция Y",
                     "min": 0,
@@ -1509,7 +1132,7 @@
                   },
                   {
                     "id": "datew",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "Ширина поля",
                     "min": 8,
@@ -1517,7 +1140,7 @@
                   },
                   {
                     "id": "dateh",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "Высота поля",
                     "min": 4,
@@ -1526,19 +1149,19 @@
                 ]
               },
               {
-                "section":"date_offset",
-                "line":true,
-                "block":[
+                "section": "date_offset",
+                "line": true,
+                "block": [
                   {
                     "id": "x2offset",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "Смещение X",
                     "step": 1
                   },
                   {
                     "id": "y2offset",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "Смещение Y",
                     "step": 1
@@ -1548,191 +1171,191 @@
             ]
           },
           {
-            "id":"set_modcfg_clock",
-            "html":"button",
-            "type":1,
-            "label":"✅ Применить"
+            "id": "set_modcfg_clock",
+            "html": "button",
+            "type": 1,
+            "label": "✅ Применить"
           },
           {
-            "id":"ui_page_modules",
-            "html":"button",
+            "id": "ui_page_modules",
+            "html": "button",
             "color": "green",
-            "type":0,
-            "label":"🔙 Выход"
+            "type": 0,
+            "label": "🔙 Выход"
           }
         ]
       },
-      "alrmclock":{
-        "section":"mod_alrmclock",
-        "label":"⏰ Будильник / Кукушка",
-        "main":true,
-        "block":[
+      "alrmclock": {
+        "section": "mod_alrmclock",
+        "label": "⏰ Будильник / Кукушка",
+        "main": true,
+        "block": [
           {
-            "html":"comment",
-            "label":"Подробнее о параметрах настройки см. <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%91%D1%83%D0%B4%D0%B8%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA\" target=\"_blank\">WiKi</a>"
+            "html": "comment",
+            "label": "Подробнее о параметрах настройки см. <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/%D0%91%D1%83%D0%B4%D0%B8%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA\" target=\"_blank\">WiKi</a>"
           },
           {
-            "section":"set_modcfg_alrmclock",
-            "label":"Кукушка",
-            "block":[
+            "section": "set_modcfg_alrmclock",
+            "label": "Кукушка",
+            "block": [
               {
-                "id":"cockoo_hr",
-                "html":"select",
-                "value":0,
-                "label":"Ежечасно",
-                "section":"options",
-                "block":[
+                "id": "cockoo_hr",
+                "html": "select",
+                "value": 0,
+                "label": "Ежечасно",
+                "section": "options",
+                "block": [
                   {
-                    "value":0,
-                    "label":"Выключено"
+                    "value": 0,
+                    "label": "Выключено"
                   },
                   {
-                    "value":1,
-                    "label":"🗣 Говорящие часы"
+                    "value": 1,
+                    "label": "🗣 Говорящие часы"
                   },
                   {
-                    "value":2,
-                    "label":"Ку-ку 2"
+                    "value": 2,
+                    "label": "Ку-ку 2"
                   },
                   {
-                    "value":3,
-                    "label":"Ку-ку 3"
+                    "value": 3,
+                    "label": "Ку-ку 3"
                   },
                   {
-                    "value":4,
-                    "label":"Ку-ку 4"
+                    "value": 4,
+                    "label": "Ку-ку 4"
                   },
                   {
-                    "value":5,
-                    "label":"Ку-ку 5"
+                    "value": 5,
+                    "label": "Ку-ку 5"
                   },
                   {
-                    "value":6,
-                    "label":"Ку-ку 6"
+                    "value": 6,
+                    "label": "Ку-ку 6"
                   },
                   {
-                    "value":7,
-                    "label":"Ку-ку 7"
+                    "value": 7,
+                    "label": "Ку-ку 7"
                   },
                   {
-                    "value":8,
-                    "label":"Ку-ку 8"
+                    "value": 8,
+                    "label": "Ку-ку 8"
                   },
                   {
-                    "value":9,
-                    "label":"Ку-ку 9"
+                    "value": 9,
+                    "label": "Ку-ку 9"
                   }
                 ]
               },
               {
-                "id":"cockoo_hhr",
-                "html":"select",
-                "value":0,
-                "label":"Пол часа",
-                "section":"options",
-                "block":[
+                "id": "cockoo_hhr",
+                "html": "select",
+                "value": 0,
+                "label": "Пол часа",
+                "section": "options",
+                "block": [
                   {
-                    "value":0,
-                    "label":"Выключено"
+                    "value": 0,
+                    "label": "Выключено"
                   },
                   {
-                    "value":1,
-                    "label":"Говорящие часы"
+                    "value": 1,
+                    "label": "Говорящие часы"
                   },
                   {
-                    "value":2,
-                    "label":"Ку-ку 2"
+                    "value": 2,
+                    "label": "Ку-ку 2"
                   },
                   {
-                    "value":3,
-                    "label":"Ку-ку 3"
+                    "value": 3,
+                    "label": "Ку-ку 3"
                   },
                   {
-                    "value":4,
-                    "label":"Ку-ку 4"
+                    "value": 4,
+                    "label": "Ку-ку 4"
                   },
                   {
-                    "value":5,
-                    "label":"Ку-ку 5"
+                    "value": 5,
+                    "label": "Ку-ку 5"
                   },
                   {
-                    "value":6,
-                    "label":"Ку-ку 6"
+                    "value": 6,
+                    "label": "Ку-ку 6"
                   },
                   {
-                    "value":7,
-                    "label":"Ку-ку 7"
+                    "value": 7,
+                    "label": "Ку-ку 7"
                   },
                   {
-                    "value":8,
-                    "label":"Ку-ку 8"
+                    "value": 8,
+                    "label": "Ку-ку 8"
                   },
                   {
-                    "value":9,
-                    "label":"Ку-ку 9"
+                    "value": 9,
+                    "label": "Ку-ку 9"
                   }
                 ]
               },
               {
-                "id":"quarter",
-                "html":"select",
-                "value":0,
-                "label":"Четверть часа",
-                "section":"options",
-                "block":[
+                "id": "quarter",
+                "html": "select",
+                "value": 0,
+                "label": "Четверть часа",
+                "section": "options",
+                "block": [
                   {
-                    "value":0,
-                    "label":"Выключено"
+                    "value": 0,
+                    "label": "Выключено"
                   },
                   {
-                    "value":1,
-                    "label":"Говорящие часы"
+                    "value": 1,
+                    "label": "Говорящие часы"
                   },
                   {
-                    "value":2,
-                    "label":"Ку-ку 2"
+                    "value": 2,
+                    "label": "Ку-ку 2"
                   },
                   {
-                    "value":3,
-                    "label":"Ку-ку 3"
+                    "value": 3,
+                    "label": "Ку-ку 3"
                   },
                   {
-                    "value":4,
-                    "label":"Ку-ку 4"
+                    "value": 4,
+                    "label": "Ку-ку 4"
                   },
                   {
-                    "value":5,
-                    "label":"Ку-ку 5"
+                    "value": 5,
+                    "label": "Ку-ку 5"
                   },
                   {
-                    "value":6,
-                    "label":"Ку-ку 6"
+                    "value": 6,
+                    "label": "Ку-ку 6"
                   },
                   {
-                    "value":7,
-                    "label":"Ку-ку 7"
+                    "value": 7,
+                    "label": "Ку-ку 7"
                   },
                   {
-                    "value":8,
-                    "label":"Ку-ку 8"
+                    "value": 8,
+                    "label": "Ку-ку 8"
                   },
                   {
-                    "value":9,
-                    "label":"Ку-ку 9"
+                    "value": 9,
+                    "label": "Ку-ку 9"
                   }
                 ]
               },
               {
-                "html":"spacer"
+                "html": "spacer"
               },
               {
-                "section":"wrkhrs",
-                "label":"Часы работы кукушки",
+                "section": "wrkhrs",
+                "label": "Часы работы кукушки",
                 "line": true,
-                "block":[
+                "block": [
                   {
                     "id": "on",
-                    "html":"input",
+                    "html": "input",
                     "value": 0,
                     "type": "number",
                     "label": "Начало",
@@ -1742,7 +1365,7 @@
                   },
                   {
                     "id": "off",
-                    "html":"input",
+                    "html": "input",
                     "value": 24,
                     "type": "number",
                     "label": "Конец",
@@ -1751,37 +1374,36 @@
                     "step": 1
                   }
                 ]
-
               },
               {
-                "id":"set_modcfg_alrmclock",
-                "html":"button",
-                "type":1,
-                "label":"✅ Применить"
+                "id": "set_modcfg_alrmclock",
+                "html": "button",
+                "type": 1,
+                "label": "✅ Применить"
               }
-           ]
+            ]
           },
           {
-            "id":"ui_page_modules",
-            "html":"button",
+            "id": "ui_page_modules",
+            "html": "button",
             "color": "green",
-            "type":0,
-            "label":"🔙 Выход"
+            "type": 0,
+            "label": "🔙 Выход"
           }
         ]
       },
-      "txtscroll":{
-        "section":"set_modcfg_txtscroll",
-        "label":"🔤 Бегущая строка",
-        "main":true,
-        "block":[
+      "txtscroll": {
+        "section": "set_modcfg_txtscroll",
+        "label": "🔤 Бегущая строка",
+        "main": true,
+        "block": [
           {
-            "section":"profile_selector",
-            "label":"Профиль",
-            "block":[
+            "section": "profile_selector",
+            "label": "Профиль",
+            "block": [
               {
                 "id": "set_modpreset_txtscroll",
-                "html":"input",
+                "html": "input",
                 "type": "number",
                 "onChange": true,
                 "label": "Профиль настроек",
@@ -1793,113 +1415,113 @@
             ]
           },
           {
-            "section":"mod_txtscroll",
-            "label":"Слой строки",
-            "block":[
+            "section": "mod_txtscroll",
+            "label": "Слой строки",
+            "block": [
               {
-                "section":"txtscroll_fonts",
-                "line":true,
-                "block":[
+                "section": "txtscroll_fonts",
+                "line": true,
+                "block": [
                   {
-                    "id":"font1",
-                    "html":"select",
-                    "value":5,
-                    "label":"Шрифт",
-                    "section":"options",
-                    "block":[
+                    "id": "font1",
+                    "html": "select",
+                    "value": 5,
+                    "label": "Шрифт",
+                    "section": "options",
+                    "block": [
                       {
-                        "value":0,
-                        "label":"5x8 Сyrillic"
+                        "value": 0,
+                        "label": "5x8 Сyrillic"
                       },
                       {
-                        "value":1,
-                        "label":"8x13 Сyrillic"
+                        "value": 1,
+                        "label": "8x13 Сyrillic"
                       },
                       {
-                        "value":2,
-                        "label":"16x16 Unifont Cyrillic"
+                        "value": 2,
+                        "label": "16x16 Unifont Cyrillic"
                       },
                       {
-                        "value":5,
-                        "label":"3x7 Tiny Simon (lat)"
+                        "value": 5,
+                        "label": "3x7 Tiny Simon (lat)"
                       },
                       {
-                        "value":6,
-                        "label":"13x13 doomalpha04 (lat)"
+                        "value": 6,
+                        "label": "13x13 doomalpha04 (lat)"
                       },
                       {
-                        "value":7,
-                        "label":"15x16 greenbloodserif2 (lat)"
+                        "value": 7,
+                        "label": "15x16 greenbloodserif2 (lat)"
                       }
                     ]
                   },
                   {
-                    "id":"offset",
-                    "html":"input",
-                    "type":"number",
-                    "label":"Смещение базовой линии",
-                    "min":0,
-                    "max":16,
-                    "step":1
+                    "id": "offset",
+                    "html": "input",
+                    "type": "number",
+                    "label": "Смещение базовой линии",
+                    "min": 0,
+                    "max": 16,
+                    "step": 1
                   }
                 ]
               },
               {
-                "section":"txtscroll_size",
-                "line":true,
-                "block":[
+                "section": "txtscroll_size",
+                "line": true,
+                "block": [
                   {
-                    "id":"width",
-                    "html":"input",
-                    "type":"number",
-                    "label":"Ширина блока",
-                    "min":4,
-                    "max":256,
-                    "step":4
+                    "id": "width",
+                    "html": "input",
+                    "type": "number",
+                    "label": "Ширина блока",
+                    "min": 4,
+                    "max": 256,
+                    "step": 4
                   },
                   {
-                    "id":"height",
-                    "html":"input",
-                    "type":"number",
-                    "label":"Высота блока",
-                    "min":4,
-                    "max":128,
-                    "step":1
+                    "id": "height",
+                    "html": "input",
+                    "type": "number",
+                    "label": "Высота блока",
+                    "min": 4,
+                    "max": 128,
+                    "step": 1
                   },
                   {
-                    "id":"x1pos",
-                    "html":"input",
-                    "type":"number",
-                    "label":"Привязка по X",
-                    "min":0,
-                    "max":256,
-                    "step":1
+                    "id": "x1pos",
+                    "html": "input",
+                    "type": "number",
+                    "label": "Привязка по X",
+                    "min": 0,
+                    "max": 256,
+                    "step": 1
                   },
                   {
-                    "id":"y1pos",
-                    "html":"input",
-                    "type":"number",
-                    "label":"Привязка по Y",
-                    "min":4,
-                    "max":256,
-                    "step":1
+                    "id": "y1pos",
+                    "html": "input",
+                    "type": "number",
+                    "label": "Привязка по Y",
+                    "min": 4,
+                    "max": 256,
+                    "step": 1
                   }
                 ]
               },
               {
-                "section":"txtscroll_color",
-                "line":true,
-                "block":[
+                "section": "txtscroll_color",
+                "line": true,
+                "block": [
                   {
                     "id": "color1",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "Цвет текста (565)",
                     "min": 0
                   },
                   {
                     "id": "alpha_b",
-                    "html":"input",
+                    "html": "input",
                     "type": "number",
                     "label": "Прозрачность фона",
                     "min": 0,
@@ -1910,7 +1532,7 @@
               },
               {
                 "id": "rate",
-                "html":"input",
+                "html": "input",
                 "type": "number",
                 "label": "Скорость прокрутки, пикс/с",
                 "min": 2,
@@ -1919,69 +1541,69 @@
             ]
           },
           {
-            "html":"spacer"
+            "html": "spacer"
           },
           {
-            "section":"set_modcfg_weather",
-            "label":"Погода OpenWeather",
-            "block":[
+            "section": "set_modcfg_weather",
+            "label": "Погода OpenWeather",
+            "block": [
               {
-                "id":"cityid",
-                "html":"input",
-                "label":"Код города в OpenWeather",
-                "type":"number"
+                "id": "cityid",
+                "html": "input",
+                "label": "Код города в OpenWeather",
+                "type": "number"
               },
               {
-                "id":"apikey",
-                "html":"input",
-                "label":"Ключ API OpenWeather",
-                "type":"text"
+                "id": "apikey",
+                "html": "input",
+                "label": "Ключ API OpenWeather",
+                "type": "text"
               },
               {
-                "id":"refresh",
-                "html":"input",
-                "type":"number",
-                "label":"Обновление, ч.",
-                "min":1,
-                "max":12,
-                "step":1
+                "id": "refresh",
+                "html": "input",
+                "type": "number",
+                "label": "Обновление, ч.",
+                "min": 1,
+                "max": 12,
+                "step": 1
               }
             ]
           },
           {
-            "id":"set_modcfg_txtscroll",
-            "html":"button",
-            "type":1,
-            "label":"✅ Применить"
+            "id": "set_modcfg_txtscroll",
+            "html": "button",
+            "type": 1,
+            "label": "✅ Применить"
           },
           {
-            "id":"ui_page_modules",
-            "html":"button",
+            "id": "ui_page_modules",
+            "html": "button",
             "color": "green",
-            "type":0,
-            "label":"🔙 Выход"
+            "type": 0,
+            "label": "🔙 Выход"
           }
         ]
       },
-      "omnicron":{
-        "section":"mod_omnicron",
-        "label":"📅 Планировщик ОмниКрон",
-        "main":true,
-        "block":[
+      "omnicron": {
+        "section": "mod_omnicron",
+        "label": "📅 Планировщик ОмниКрон",
+        "main": true,
+        "block": [
           {
-            "html":"comment",
-            "label":"Подробнее о планировщике см. <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/OmniCron\" target=\"_blank\">WiKi</a>"
+            "html": "comment",
+            "label": "Подробнее о планировщике см. <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/OmniCron\" target=\"_blank\">WiKi</a>"
           }
         ]
       },
-      "omnicron_task":{
-        "section":"set_mod_omnicron_task",
-        "label":"⏱ ОмниКрон - задача",
-        "main":true,
-        "block":[
+      "omnicron_task": {
+        "section": "set_mod_omnicron_task",
+        "label": "⏱ ОмниКрон - задача",
+        "main": true,
+        "block": [
           {
-            "html":"comment",
-            "label":"Подробнее о планировщике см. <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/OmniCron\" target=\"_blank\">WiKi</a>"
+            "html": "comment",
+            "label": "Подробнее о планировщике см. <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/OmniCron\" target=\"_blank\">WiKi</a>"
           },
           {
             "id": "idx",
@@ -1990,47 +1612,49 @@
           },
           {
             "id": "active",
-            "html":"input",
-            "label":"Активна",
-            "type":"checkbox",
-            "class":"pure-u-1-5 pure-u-lg-1-12"
+            "html": "input",
+            "label": "Активна",
+            "type": "checkbox",
+            "class": "pure-u-1-5 pure-u-lg-1-12"
           },
           {
             "id": "descr",
-            "html":"input",
+            "html": "input",
             "type": "text",
-            "label":"Название"
+            "label": "Название"
           },
           {
             "id": "crontab",
-            "html":"input",
+            "html": "input",
             "type": "text",
-            "label":"Crontab правило"
+            "label": "Crontab правило"
           },
           {
             "id": "cmd",
-            "html":"input",
+            "html": "input",
             "type": "text",
-            "label":"Выполняемые команды"
+            "label": "Выполняемые команды"
           },
-          { "html":"spacer" },
+          {
+            "html": "spacer"
+          },
           {
             "id": "set_mod_omnicron_task",
             "html": "button",
             "type": 1,
-            "label":"🖫 Сохранить"
+            "label": "🖫 Сохранить"
           },
           {
             "id": "ui_page_module_omnicron",
             "html": "button",
             "type": 0,
             "color": "green",
-            "label":"🔙 Выход"
+            "label": "🔙 Выход"
           }
         ]
       }
     },
-    "gpiosetup":{
+    "gpiosetup": {
       "section": "set_gpio",
       "label": "GPIO Configuration",
       "main": true,
@@ -2040,7 +1664,7 @@
           "label": "<ul><li>Check <a href=\"https://github.com/vortigont/FireLamp_JeeUI/wiki/\" target=\"_blank\">WiKi page</a> for GPIO reference</li><li>Set '-1' to disable GPIO</li><li>MCU will <b>reboot</b> on any gpio change! Wait 5-10 sec after each save</li>"
         },
         {
-          "html":"spacer"
+          "html": "spacer"
         },
         {
           "section": "fet",
@@ -2068,7 +1692,7 @@
           ]
         },
         {
-          "html":"spacer"
+          "html": "spacer"
         },
         {
           "section": "aux",
@@ -2096,7 +1720,7 @@
           ]
         },
         {
-          "html":"spacer"
+          "html": "spacer"
         },
         {
           "id": "mic",
@@ -2108,126 +1732,125 @@
           "step": 1
         },
         {
-          "html":"spacer"
+          "html": "spacer"
         },
         {
           "id": "set_gpio",
           "html": "button",
           "type": 1,
-          "label":"✅ Применить"
+          "label": "✅ Применить"
         },
         {
           "id": "ui_page_settings",
-          "html":"button",
+          "html": "button",
           "color": "green",
-          "type":0,
-          "label":"🔙 Выход"
+          "type": 0,
+          "label": "🔙 Выход"
         }
       ]
     }
   },
-
-  "sections":{
-    "button_event":{
-      "section":"button_evt_save",
-      "block":[
+  "sections": {
+    "button_event": {
+      "section": "button_evt_save",
+      "block": [
         {
-          "id":"idx",
-          "html":"hidden",
-          "value":-1
+          "id": "idx",
+          "html": "hidden",
+          "value": -1
         },
         {
-          "id":"enabled",
-          "html":"input",
-          "label":"Active",
-          "type":"checkbox"
+          "id": "enabled",
+          "html": "input",
+          "label": "Active",
+          "type": "checkbox"
         },
         {
-          "id":"lamppwr",
-          "html":"input",
-          "label":"Device On/Off",
-          "type":"checkbox"
+          "id": "lamppwr",
+          "html": "input",
+          "label": "Device On/Off",
+          "type": "checkbox"
         },
         {
-          "id":"btn_event",
-          "html":"select",
-          "value":0,
-          "label":"Button action",
-          "section":"options",
-          "block":[
+          "id": "btn_event",
+          "html": "select",
+          "value": 0,
+          "label": "Button action",
+          "section": "options",
+          "block": [
             {
-              "value":2,
-              "label":"Click"
+              "value": 2,
+              "label": "Click"
             },
             {
-              "value":3,
-              "label":"Long press"
+              "value": 3,
+              "label": "Long press"
             },
             {
-              "value":5,
-              "label":"Hold repeat"
+              "value": 5,
+              "label": "Hold repeat"
             },
             {
-              "value":6,
-              "label":"Multi Click"
+              "value": 6,
+              "label": "Multi Click"
             }
           ]
         },
         {
-          "id":"clicks",
-          "html":"input",
-          "type":"number",
-          "label":"MultiClicks",
-          "min":2,
-          "step":1
+          "id": "clicks",
+          "html": "input",
+          "type": "number",
+          "label": "MultiClicks",
+          "min": 2,
+          "step": 1
         },
         {
-          "id":"lamp_event",
-          "html":"select",
-          "value":0,
-          "label":"Lamp action",
-          "section":"options",
-          "block":[
+          "id": "lamp_event",
+          "html": "select",
+          "value": 0,
+          "label": "Lamp action",
+          "section": "options",
+          "block": [
             {
-              "value":11,
-              "label":"Power On"
+              "value": 11,
+              "label": "Power On"
             },
             {
-              "value":12,
-              "label":"Power Off"
+              "value": 12,
+              "label": "Power Off"
             },
             {
-              "value":13,
-              "label":"Power Toggle"
+              "value": 13,
+              "label": "Power Toggle"
             },
             {
-              "value":24,
-              "label":"Brightness step:"
+              "value": 24,
+              "label": "Brightness step:"
             },
             {
-              "value":30,
-              "label":"Sw Effect to:"
+              "value": 30,
+              "label": "Sw Effect to:"
             },
             {
-              "value":31,
-              "label":"Sw Next Effect"
+              "value": 31,
+              "label": "Sw Next Effect"
             },
             {
-              "value":32,
-              "label":"Sw Prev Effect"
+              "value": 32,
+              "label": "Sw Prev Effect"
             },
             {
-              "value":33,
-              "label":"Sw Random Effect"
+              "value": 33,
+              "label": "Sw Random Effect"
             }
           ]
         },
         {
-          "id":"arg",
-          "html":"input",
-          "type":"number",
-          "label":"Argument",
-          "step":1
+          "id": "arg",
+          "html": "input",
+          "type": "number",
+          "label": "Argument",
+          "step": 1
         },
         {
           "id": "button_evt_save",
@@ -2245,224 +1868,214 @@
         }
       ]
     },
-    "mod_alarm":{
-      "hdr":{
-        "section":"alrm_items_hdr",
-        "block":[
+    "mod_alarm": {
+      "hdr": {
+        "section": "alrm_items_hdr",
+        "block": [
           {
-            "html":"comment",
-            "label":"Установки будильников 🔔"
+            "html": "comment",
+            "label": "Установки будильников 🔔"
           }
         ]
       },
-      "item":{
-        "section":"alrm_item",
-        "block":[
+      "item": {
+        "section": "alrm_item",
+        "block": [
           {
-            "section":"alrm_item_num",
+            "section": "alrm_item_num",
             "line": true,
-            "block":[
+            "block": [
               {
-                "id":"active",
-                "html":"input",
-                "label":"Активен",
-                "type":"checkbox"
+                "id": "active",
+                "html": "input",
+                "label": "Активен",
+                "type": "checkbox"
               },
               {
-                "id":"hr",
-                "html":"input",
-                "type":"number",
-                "label":"Часы",
-                "min":0,
-                "max":23,
-                "step":1
+                "id": "hr",
+                "html": "input",
+                "type": "number",
+                "label": "Часы",
+                "min": 0,
+                "max": 23,
+                "step": 1
               },
               {
-                "id":"min",
-                "html":"input",
-                "type":"number",
-                "label":"Минуты",
-                "min":0,
-                "max":59,
-                "step":1
-              },
-              {
-                "id":"snd",
-                "html":"input",
-                "type":"number",
-                "label":"Мелодия",
-                "min":0,
-                "max":9,
-                "step":1,
-                "value":1
+                "id": "min",
+                "html": "input",
+                "type": "number",
+                "label": "Минуты",
+                "min": 0,
+                "max": 59,
+                "step": 1
               }
             ]
           },
           {
-            "id":"type",
-            "html":"select",
-            "value":0,
-            "label":"Повтор",
-            "section":"options",
-            "block":[
+            "id": "type",
+            "html": "select",
+            "value": 0,
+            "label": "Повтор",
+            "section": "options",
+            "block": [
               {
-                "value":0,
-                "label":"Однократно"
+                "value": 0,
+                "label": "Однократно"
               },
               {
-                "value":1,
-                "label":"Ежедневно"
+                "value": 1,
+                "label": "Ежедневно"
               },
               {
-                "value":2,
-                "label":"По будням"
+                "value": 2,
+                "label": "По будням"
               },
               {
-                "value":3,
-                "label":"По выходным"
+                "value": 3,
+                "label": "По выходным"
               }
             ]
           },
           {
-            "html":"comment",
-            "label":"Рассвет"
+            "html": "comment",
+            "label": "Рассвет"
           },
           {
-            "section":"alrm_rise_sw",
+            "section": "alrm_rise_sw",
             "line": true,
-            "block":[
+            "block": [
               {
-                "id":"riseOn",
-                "html":"input",
-                "label":"Активен",
-                "type":"checkbox"
+                "id": "riseOn",
+                "html": "input",
+                "label": "Активен",
+                "type": "checkbox"
               },
               {
-                "id":"eff_idx",
-                "html":"input",
-                "type":"number",
-                "label":"Переключить эффект",
-                "min":0,
-                "max":256,
-                "step":1
+                "id": "eff_idx",
+                "html": "input",
+                "type": "number",
+                "label": "Переключить эффект",
+                "min": 0,
+                "max": 256,
+                "step": 1
               }
             ]
           },
           {
-            "section":"alrm_risebr",
+            "section": "alrm_risebr",
             "line": true,
-            "block":[
+            "block": [
               {
-                "id":"startBr",
-                "html":"input",
-                "type":"number",
-                "label":"Начальная яркость",
-                "min":-1,
-                "max":256,
-                "step":1
+                "id": "startBr",
+                "html": "input",
+                "type": "number",
+                "label": "Начальная яркость",
+                "min": -1,
+                "max": 256,
+                "step": 1
               },
               {
-                "id":"endBr",
-                "html":"input",
-                "type":"number",
-                "label":"Конечная яркость",
-                "min":-1,
-                "max":256,
-                "step":1
+                "id": "endBr",
+                "html": "input",
+                "type": "number",
+                "label": "Конечная яркость",
+                "min": -1,
+                "max": 256,
+                "step": 1
               }
             ]
           },
           {
-            "section":"alrm_risetime",
+            "section": "alrm_risetime",
             "line": true,
-            "block":[
+            "block": [
               {
-                "id":"offset",
-                "html":"input",
-                "type":"number",
-                "label":"до будильника, мин",
-                "min":0,
-                "max":60,
-                "step":5
+                "id": "offset",
+                "html": "input",
+                "type": "number",
+                "label": "до будильника, мин",
+                "min": 0,
+                "max": 60,
+                "step": 5
               },
               {
-                "id":"duration",
-                "html":"input",
-                "type":"number",
-                "label":"длительность, мин",
-                "min":1,
-                "max":60,
-                "step":1
+                "id": "duration",
+                "html": "input",
+                "type": "number",
+                "label": "длительность, мин",
+                "min": 1,
+                "max": 60,
+                "step": 1
               }
             ]
           },
           {
-            "html":"comment",
-            "label":"Закат"
+            "html": "comment",
+            "label": "Закат"
           },
           {
-            "section":"alrm_dusk_sw",
+            "section": "alrm_dusk_sw",
             "line": true,
-            "block":[
+            "block": [
               {
-                "id":"duskOn",
-                "html":"input",
-                "label":"Активен",
-                "type":"checkbox"
+                "id": "duskOn",
+                "html": "input",
+                "label": "Активен",
+                "type": "checkbox"
               },
               {
-                "id":"duskPrwOff",
-                "html":"input",
-                "label":"Выключать лампу по завершении",
-                "type":"checkbox"
+                "id": "duskPrwOff",
+                "html": "input",
+                "label": "Выключать лампу по завершении",
+                "type": "checkbox"
               }
             ]
           },
           {
-            "section":"alrm_duskbr",
+            "section": "alrm_duskbr",
             "line": true,
-            "block":[
+            "block": [
               {
-                "id":"duskStartBr",
-                "html":"input",
-                "type":"number",
-                "label":"Начальная яркость",
-                "min":-1,
-                "max":256,
-                "step":1
+                "id": "duskStartBr",
+                "html": "input",
+                "type": "number",
+                "label": "Начальная яркость",
+                "min": -1,
+                "max": 256,
+                "step": 1
               },
               {
-                "id":"duskEndBr",
-                "html":"input",
-                "type":"number",
-                "label":"Конечная яркость",
-                "min":-1,
-                "max":256,
-                "step":1
+                "id": "duskEndBr",
+                "html": "input",
+                "type": "number",
+                "label": "Конечная яркость",
+                "min": -1,
+                "max": 256,
+                "step": 1
               }
             ]
           },
           {
-            "section":"alrm_dusktime",
+            "section": "alrm_dusktime",
             "line": true,
-            "block":[
+            "block": [
               {
-                "id":"duskDuration",
-                "html":"input",
-                "type":"number",
-                "label":"длительность, мин",
-                "min":1,
-                "max":60,
-                "step":1
+                "id": "duskDuration",
+                "html": "input",
+                "type": "number",
+                "label": "длительность, мин",
+                "min": 1,
+                "max": 60,
+                "step": 1
               },
               {
-                "id":"duskEff",
-                "html":"input",
-                "type":"number",
-                "label":"Переключить эффект",
-                "min":0,
-                "max":256,
-                "step":1
+                "id": "duskEff",
+                "html": "input",
+                "type": "number",
+                "label": "Переключить эффект",
+                "min": 0,
+                "max": 256,
+                "step": 1
               }
             ]
           },
@@ -2470,88 +2083,90 @@
             "id": "alrm_item",
             "html": "button",
             "type": 2,
-            "label":"🖫 Сохранить",
+            "label": "🖫 Сохранить",
             "function": "alarm_item_set"
           },
-          { "html":"spacer" }
-      ]
-      },
-      "msg_inactive":{
-        "section":"alrm_inactive",
-        "block":[
           {
-            "html":"comment",
-            "label":"Настройки будильников доступны только при активном виджете"
+            "html": "spacer"
+          }
+        ]
+      },
+      "msg_inactive": {
+        "section": "alrm_inactive",
+        "block": [
+          {
+            "html": "comment",
+            "label": "Настройки будильников доступны только при активном виджете"
           }
         ]
       }
     },
-    "mod_omnicron":{
-      "task_brief":{
-        "section":"omni_task",
+    "mod_omnicron": {
+      "task_brief": {
+        "section": "omni_task",
         "line": true,
-        "block":[
+        "block": [
           {
-            "html":"input",
-            "label":"⏱",
-            "type":"checkbox",
+            "html": "input",
+            "label": "⏱",
+            "type": "checkbox",
             "disabled": true,
-            "class":"pure-u-1-5 pure-u-lg-1-12"
+            "class": "pure-u-1-5 pure-u-lg-1-12"
           },
           {
-            "html":"constbtn",
-            "class":"pure-u-4-5 pure-u-lg-7-12"
+            "html": "constbtn",
+            "class": "pure-u-4-5 pure-u-lg-7-12"
           },
           {
             "id": "get_mod_omnicron_task",
             "html": "button",
             "type": 0,
-            "label":"🛠 настроить",
-            "class":"pure-u-1-2 pure-u-lg-1-6"
+            "label": "🛠 настроить",
+            "class": "pure-u-1-2 pure-u-lg-1-6"
           },
           {
             "id": "set_mod_omnicron_task_rm",
             "html": "button",
             "type": 0,
             "color": "red",
-            "label":"🗑 удалить",
-            "class":"pure-u-1-2 pure-u-lg-1-6"
+            "label": "🗑 удалить",
+            "class": "pure-u-1-2 pure-u-lg-1-6"
           }
         ]
       },
-      "bottom":{
-        "section":"omni_btm",
-        "block":[
+      "bottom": {
+        "section": "omni_btm",
+        "block": [
           {
             "id": "get_mod_omnicron_task",
             "html": "button",
             "type": 0,
             "value": -1,
-            "label":"Новая задача"
+            "label": "Новая задача"
           },
           {
-            "id":"ui_page_modules",
-            "html":"button",
+            "id": "ui_page_modules",
+            "html": "button",
             "color": "green",
-            "type":0,
-            "label":"🔙 Выход"
+            "type": 0,
+            "label": "🔙 Выход"
           }
-        ]  
+        ]
       }
     },
-    "btn_exit_modlist":{
-      "section":"btn_page_modules",
-      "block":[
+    "btn_exit_modlist": {
+      "section": "btn_page_modules",
+      "block": [
         {
-          "id":"ui_page_modules",
-          "html":"button",
+          "id": "ui_page_modules",
+          "html": "button",
           "color": "green",
-          "type":0,
-          "label":"🔙 Выход"
-       }
+          "type": 0,
+          "label": "🔙 Выход"
+        }
       ]
     },
-    "main_switches":{
+    "main_switches": {
       "section": "switches",
       "block": [
         {
@@ -2583,13 +2198,6 @@
               "id": "dev_mike",
               "html": "input",
               "label": "🎤 Микрофон",
-              "type": "checkbox",
-              "onChange": true
-            },
-            {
-              "id": "mp3mute",
-              "html": "input",
-              "label": "🔇 Откл. мелодии",
               "type": "checkbox",
               "onChange": true
             },
@@ -2628,16 +2236,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "mp3vol",
-          "html": "input",
-          "type": "range",
-          "min": 1,
-          "max": 30,
-          "step": 1,
-          "label": "📢 MP3 Громкость",
-          "onChange": true
         },
         {
           "id": "ui_page_effects",

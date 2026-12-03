@@ -122,7 +122,6 @@ void show_effects_config(Interface *interf, const JsonObject *data, const char* 
 // construct a page with Display setup
 void page_display_setup(Interface *interf, const JsonObject *data, const char* action);
 // construct a page with TM1637 setup
-void ui_page_tm1637_setup(Interface *interf, const JsonObject *data, const char* action);
 // send/set element values to the page with gpio setup
 void getset_gpios(Interface *interf, const JsonObject *data, const char* action);
 void page_settings_other(Interface *interf, const JsonObject *data, const char* action);
@@ -147,8 +146,6 @@ void block_display_setup(Interface *interf, engine_t e);
 void rebuild_effect_list_files(lstfile_t lst);
 
 
-
-
 /* *** auxilary functions *** */
 
 // сброс таймера демо и настройка автосохранений
@@ -157,7 +154,6 @@ void resetAutoTimers(bool isEffects=false){
     if(isEffects)
         myLamp.effwrkr.autoSaveConfig();
 }
-
 
 
 /* *** WebUI generators *** */
@@ -214,10 +210,6 @@ void ui_page_selector(Interface *interf, const JsonObject *data, const char* act
             return page_display_setup(interf, nullptr, NULL);
         case page::setup_devices :  // periferal devices setup selector page
             return ui_page_setup_devices(interf, nullptr, NULL);
-        case page::setup_tm1637 :   // tm1637 display setup
-            return ui_page_tm1637_setup(interf, nullptr, NULL);
-        case page::setup_dfplayer :
-            return page_dfplayer_setup(interf, nullptr, NULL);
 
         default:;                   // by default do nothing
     }
@@ -363,10 +355,8 @@ void ui_page_setup_devices(Interface *interf, const JsonObject *data, const char
     interf->button_value(button_t::generic, A_ui_page, e2int(page::setup_bttn), TINTF_ButtonEncoder);
 
     // tm1637
-    interf->button_value(button_t::generic, A_ui_page, e2int(page::setup_tm1637), TINTF_setup_tm1637);
 
     // MP3 player
-    interf->button_value(button_t::generic, A_ui_page, e2int(page::setup_dfplayer), TINTF_099);
 
     interf->json_frame_flush();
 }
@@ -375,15 +365,7 @@ void ui_page_setup_devices(Interface *interf, const JsonObject *data, const char
  * @brief build a page with tm1637 configuration
  * it contains a set of controls and options
  */
-void ui_page_tm1637_setup(Interface *interf, const JsonObject *data, const char* action){
-    interf->json_frame_interface();
-    interf->json_section_uidata();
-        interf->uidata_pick( "lampui.settings.tm1637" );
-    interf->json_frame_flush();
 
-    // call setter with no data, it will publish existing config values if any
-    getset_tm1637(interf, nullptr, NULL);
-}
 
 // this will trigger widgets list page opening
 void ui_page_modules(Interface *interf, const JsonObject *data, const char* action){
@@ -520,16 +502,6 @@ void page_button_evt_save(Interface *interf, const JsonObject *data, const char*
 }
 
 // DFPlayer related pages
-void page_dfplayer_setup(Interface *interf, const JsonObject *data, const char* action){
-    interf->json_frame_interface();
-    interf->json_section_uidata();
-        interf->uidata_pick( "lampui.settings.dfplayer" );
-    interf->json_frame_flush();
-
-    // call setter with no data, it will publish existing config values if any
-    getset_dfplayer_device(interf, nullptr, NULL);
-    getset_dfplayer_opt(interf, nullptr, NULL);
-}
 
 
 /**
@@ -792,7 +764,6 @@ void ui_block_mainpage_switches(Interface *interf, const JsonObject *data, const
     interf->json_frame_flush();
 
     // request state publishing from MP3Player
-    EVT_POST(LAMP_GET_EVENTS, e2int(evt::lamp_t::mp3state));
 
 
 #ifdef DISABLED_CODE
@@ -1044,18 +1015,7 @@ void set_overlay_drawing(Interface *interf, const JsonObject *data, const char* 
     myLamp.enableDrawing((*data)[TCONST_drawbuff]);
 }
 */
-void set_mp3mute(Interface *interf, const JsonObject *data, const char* action){
-    if (!data) return;
 
-    bool v = (*data)[T_mp3mute];
-    EVT_POST(LAMP_SET_EVENTS, e2int(v ? evt::lamp_t::mp3mute : evt::lamp_t::mp3unmute ));
-}
-
-void set_mp3volume(Interface *interf, const JsonObject *data, const char* action){
-    if (!data) return;
-    int32_t volume = (*data)[T_mp3vol];
-    EVT_POST_DATA(LAMP_SET_EVENTS, e2int(evt::lamp_t::mp3vol), &volume, sizeof(volume));
-}
 
 /*
     сохраняет настройки GPIO и перегружает контроллер
@@ -1171,37 +1131,7 @@ uint8_t uploadProgress(size_t len, size_t total){
  * @brief build a page with LED Display setup
  * 
  */
-void page_display_setup(Interface *interf, const JsonObject *data, const char* action){
-    interf->json_frame_interface();
-    interf->json_section_main(P_EMPTY, TINTF_display_setup);
 
-    // determine which value we should set drop-down list to
-    int select_val = data && (*data).containsKey(T_display_type) ? (*data)[T_display_type] : e2int(display.get_engine_type());
-
-    interf->select(T_display_type, select_val, TINTF_display_type, true);
-        interf->option(0, "ws2812b LED stripe");
-        interf->option(1, "HUB75 RGB Panel");
-    interf->json_section_end();
-
-    interf->spacer();
-
-    // if parameter for the specific page has been given
-    if (data && (*data).containsKey(T_display_type)){
-        if ((*data)[T_display_type] == e2int(engine_t::hub75))
-            block_display_setup(interf, engine_t::hub75);
-        else
-            block_display_setup(interf, engine_t::ws2812);
-    } else { // check running engine type
-        if ( display.get_engine_type() == engine_t::hub75)
-            // load page block with HUB75 setup
-            block_display_setup(interf, engine_t::hub75);
-        else
-            // load page block with ledstrip setup
-            block_display_setup(interf, engine_t::ws2812);
-    }
-
-    // previous blocks MUST flush the interface frame!
-}
 
 /**
  * @brief build a section with LED-strip setup
@@ -1209,14 +1139,14 @@ void page_display_setup(Interface *interf, const JsonObject *data, const char* a
  */
 void block_display_setup(Interface *interf, engine_t e){
     interf->json_section_uidata();
-        interf->uidata_pick( e == engine_t::hub75 ? "lampui.settings.hub75" : "lampui.settings.ws2812");
+        interf->uidata_pick( "lampui.settings.ws2812");
     interf->json_frame_flush();
 
     JsonDocument doc;
     // if config can't be loaded, then just quit
-    if (!embuifs::deserializeFile(doc, TCONST_fcfg_display) || !doc.containsKey( e == engine_t::hub75 ? T_hub75 : T_ws2812)) return;
+    if (!embuifs::deserializeFile(doc, TCONST_fcfg_display) || !doc.containsKey( T_ws2812)) return;
 
-    interf->json_frame_value(doc[e == engine_t::hub75 ? T_hub75 : T_ws2812]);
+    interf->json_frame_value(doc[T_ws2812]);
     interf->json_frame_flush();
 
 /*
@@ -1318,7 +1248,6 @@ void embui_actions_register(){
 
     embui.var_create(T_effSpeedFactor, 1.0);
 
-    embui.var_create(T_mp3vol, 25); // громкость
     //embui.var_create(TCONST_mp3count, 255); // кол-во файлов в папке mp3 (установка убрана, используется значение по-умолчанию равное максимальному числу эффектов)
 
     // регистрируем обработчики активностей
@@ -1343,8 +1272,6 @@ void embui_actions_register(){
 
     // display configurations
     embui.action.add(A_display_ws2812, set_ledstrip);                       // Set LED strip layout setup
-    embui.action.add(A_display_hub75, set_hub75);                           // Set options for HUB75 panel
-    embui.action.add(A_display_tm1637, getset_tm1637);                      // get/set tm1637 display configuration
 
     // button configurations
     embui.action.add(A_dev_btnlock, getset_btn_lock);                       // button locking
@@ -1354,10 +1281,6 @@ void embui_actions_register(){
     embui.action.add(A_encoder_gpio, getset_encoder_gpio);                  // encoder gpio
 
     // DFPlayer
-    embui.action.add(A_dfplayer_dev, getset_dfplayer_device);               // DFPlayer device setup
-    embui.action.add(A_dfplayer_opt, getset_dfplayer_opt);                  // DFPlayer options setup
-    embui.action.add(T_mp3vol, set_mp3volume);
-    embui.action.add(T_mp3mute, set_mp3mute);
 
     embui.action.add(A_set_gpio, getset_gpios);                             // Get/Set gpios
     embui.action.add(A_getset_other, getset_settings_other);                   // get/set settings "other" page handler
@@ -1380,4 +1303,14 @@ void embui_actions_register(){
     embui.action.add(TCONST_set_mic, set_settings_mic);
     embui.action.add(A_dev_mike, set_micflag);
 
+}
+
+void page_display_setup(Interface *interf, const JsonObject *data, const char* action){
+    interf->json_frame_interface();
+    interf->json_section_main(P_EMPTY, TINTF_display_setup);
+    interf->select(T_display_type, 0, TINTF_display_type, true);
+    interf->option(0, "ws2812b LED stripe");
+    interf->json_section_end();
+    interf->spacer();
+    block_display_setup(interf, engine_t::ws2812);
 }

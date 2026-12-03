@@ -169,8 +169,8 @@ EFF_SMOKER,                                   // Дым
 EFF_FIRE2021,                                 // Огонь от Степко
 EFF_MIRAGE,                                   // Мираж
 //EFF_TETRIS_CLOCK,                             // Часы-Тетрис
-EFF_VU,                                       // Частотный анализатор
-EFF_OSC                                       // Осциллограф
+EFF_VU = 78,                                  // Частотный анализатор: keep the UI/config ID after removed Tetris clock
+EFF_OSC = 79                                  // Осциллограф
 } EFF_ENUM;
 
 /** набор указателей на строки с именами эффектов

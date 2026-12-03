@@ -1,0 +1,20 @@
+{
+  "display_type": 0,
+  "ws2812": {
+    "width": 16,
+    "height": 16,
+    "wcnt": 1,
+    "hcnt": 1,
+    "mx_gpio": 18,
+    "col_order": 2,
+    "CLmt": 2000,
+    "snake": true,
+    "vertical": false,
+    "hflip": false,
+    "vflip": false,
+    "tsnake": false,
+    "tvertical": false,
+    "tvflip": false,
+    "thflip": false
+  }
+}

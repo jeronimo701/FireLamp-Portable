@@ -419,7 +419,6 @@ public:
 };
 
 
-
 class TextScrollerWgdt : public GenericModuleProfiles, public Task {
 
 struct WeatherCfg {
@@ -472,5 +471,3 @@ static CRGB alphaBlend( CRGB a, CRGB b, uint8_t alpha){
     return CRGB( alphaBlend( a.r, b.r, alpha ), alphaBlend( a.g, b.g, alpha ), alphaBlend( a.b, b.b, alpha ) );
 };
 */
-
-

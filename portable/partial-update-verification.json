@@ -1,0 +1,30 @@
+[
+  {
+    "bundle": "FireLamp Portable",
+    "checks": [
+      "app preserves NVS and LittleFS",
+      "OTA app0 selector",
+      "LittleFS preserves settings and user animation",
+      "web assets refreshed",
+      "replace profile",
+      "full erase only in full mode",
+      "mismatched partitions abort",
+      "corrupt filesystem abort"
+    ],
+    "hardware_flash": false
+  },
+  {
+    "bundle": "FireLamp 3.8.1 Portable",
+    "checks": [
+      "app preserves NVS and LittleFS",
+      "OTA app0 selector",
+      "LittleFS preserves settings and user animation",
+      "web assets refreshed",
+      "replace profile",
+      "full erase only in full mode",
+      "mismatched partitions abort",
+      "corrupt filesystem abort"
+    ],
+    "hardware_flash": false
+  }
+]

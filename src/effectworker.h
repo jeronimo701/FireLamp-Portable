@@ -52,7 +52,6 @@ JeeUI2 lib used under MIT License Copyright (c) 2019 Marsel Akhkamov
 #define EFF_NUMBER(N)   N <= 255 ? (String(N) + ". ") : (String((byte)(N & 0xFF)) + "." + String((byte)(N >> 8) - 1U) + " ")
 
 
-
 struct LampState {
     // todo: убрать этот тупизм с дублированием флагов лампы в двух разных структурах
     union {

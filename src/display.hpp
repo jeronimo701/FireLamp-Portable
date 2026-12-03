@@ -68,7 +68,7 @@ struct overlay_cb_t {
 //template<EOrder RGB_ORDER = RGB>
 class LEDDisplay {
 
-    engine_t _etype;        // type of backend to use
+    engine_t _etype{engine_t::ws2812};        // type of backend to use
     int _gpio{-1};          // fastled gpio
     uint32_t fastled_current_limit{FASTLED_CURRENT_LIMIT};      // Led strip current limit
     EOrder _color_ordr;     // FastLED color order for sw stripes
@@ -100,11 +100,9 @@ class LEDDisplay {
     std::list< overlay_cb_t > _stack;
 
 
-
-
     bool _start_rmt(const JsonDocument& doc);
     bool _start_rmt_engine();
-    bool _start_hub75(const JsonDocument& doc);
+
 
 public:
 

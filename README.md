@@ -8,16 +8,18 @@
 
 [Скачать APK 1.1.5 и исходники Android](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/android-v1.1.5). Приложение находит FireLamp в локальной сети, поддерживает ручной ввод адреса и открывает управление с телефона. Интернет для связи с лампой не нужен. Версия 1.1.5 сохраняет подпись предыдущих сборок. GyverTwink в этот релиз не входит: поддержка проходит отдельную проверку.
 
-## ESP8266 3.2.0: патч выбора эффектов
+## ESP8266 3.2.0: единый патч
 
-[Скачать ZIP-патч FireLamp 3.2.0 для ESP8266](https://github.com/jeronimo701/FireLamp-Portable/raw/refs/heads/matrix20x10-esp8266/FireLamp-3.2.0-ESP8266-effects-overlay.zip).
+**[⬇ Скачать единый патч ESP8266 3.2.0](https://github.com/jeronimo701/FireLamp-Portable/releases/download/v3.2.0-esp8266-cumulative.1/FireLamp-3.2.0-ESP8266-Cumulative-1215.zip)** · [Инструкция и состав обновления](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/v3.2.0-esp8266-cumulative.1)
 
-- **Неподходящие эффекты на маленьких и узких матрицах.** Раньше меню не объясняло ограничения размера. Теперь билдер показывает минимальные размеры рядом с ограниченными эффектами и предлагает исключить неподходящие до сборки. Можно также вручную исключить эффекты по ID. В новом образе исключённые позиции убраны из списка и деморежима, а исходные ID и пресеты сохраняются.
-- **Часы на узких матрицах.** Добавлено отдельное предупреждение: если эффект доступен, это ещё не значит, что цифры поместятся. Ошибка отрисовки шрифта часов **не исправлена**.
+Один ZIP заменяет отдельные патчи меню и эффектов. В нём также исправления событий, рассвета и часов и защита буферов эффектов. **Для ESP32-S2 (3.8.1 и 4.2) этот патч не подходит.**
 
-**Установка:** распакуйте ZIP с заменой файлов рядом с `BUILD.cmd` поверх полного комплекта [v3.2.0-portable.1](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/v3.2.0-portable.1), в том числе если на нём уже стоит патч меню v3.2.0-portable.2. `settings.ini` и `user_extra.h` архив не заменяет. Для S2 Mini 3.8.1 и 4.2 патч **не подходит**.
+1. Распакуйте [полный комплект ESP8266 v3.2.0-portable.1](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/v3.2.0-portable.1) в короткую папку, например `C:\FireLamp`.
+2. Положите папку из ZIP патча целиком рядом с `BUILD.cmd`, `tools` и `project`.
+3. Запустите `APPLY.cmd` внутри папки патча: он проверит файлы, сохранит резервные копии и установит обновление. `CHECK.cmd` проверяет без изменений.
+4. Запустите `BUILD.cmd` в корне комплекта, выберите параметры матрицы и соберите прошивку. Результат в `output`.
 
-Проверены сборки прошивки и LittleFS для 5×5 и 10×10 и сохранение настроек при распаковке. На физической матрице не проверялось. Распаковка обновляет билдер на ПК, а не уже прошитую лампу.
+Патч не меняет `settings.ini`, `user_config.h` и `user_extra.h` и сам не прошивает лампу. Проверены установка на чистую базу и сборка для ESP8266 160 МГц, 18×11.
 
 ## Выберите свою плату и версию
 
@@ -25,12 +27,12 @@
 | :--- | :--- | :--- |
 | Матрица WS2812/WS2812B, настройки через меню RU/EN или settings.ini. Сборка firmware.bin и LittleFS. | ESP32-S2, 4 МБ Flash. Билдер с окном, кнопкой, энкодером и схемой подключения. 78 эффектов + «Пустота». | ESP32-S2, 4 МБ Flash. Билдер с окном, частичными обновлениями, профилями, OpenWeather, NarodMon и OmniCron. |
 | **[⬇ Полный комплект ESP8266](https://github.com/jeronimo701/FireLamp-Portable/releases/download/v3.2.0-portable.1/FireLamp_Portable_ESP8266.zip)** | **[⬇ Полный комплект S2 Mini 3.8.1](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-portable-1/FireLamp-3.8.1-S2Mini-GitHub.zip)** | **[⬇ Полный комплект S2 Mini 4.2](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-4.2-portable-1/FireLamp-4.2-S2Mini-GitHub.zip)** |
-| **[Патч меню ≈20 КБ](https://github.com/jeronimo701/FireLamp-Portable/releases/download/v3.2.0-portable.2/FireLamp_Builder_Menu_update.zip)** — распаковать поверх полного комплекта, settings.ini сохраняется. | [Инструкция и схема](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-3-8-1-portable#readme) | [Инструкция и схема](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-4-2-portable#readme) |
+| **[Единый патч ESP8266](https://github.com/jeronimo701/FireLamp-Portable/releases/download/v3.2.0-esp8266-cumulative.1/FireLamp-3.2.0-ESP8266-Cumulative-1215.zip)** · [Установка](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/v3.2.0-esp8266-cumulative.1) | [Инструкция и схема](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-3-8-1-portable#readme) | [Инструкция и схема](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-4-2-portable#readme) |
 | [Подробности](docs/ESP8266.md) · [Исходники](https://github.com/jeronimo701/FireLamp-Portable/tree/matrix20x10-esp8266) | [Релиз и отчёт](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-3.8.1-portable-1) · [Исходники](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-3-8-1-portable) | [Релиз и отчёт](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-4.2-portable-1) · [Исходники](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-4-2-portable) |
 
 ## Быстрый старт
 
-**ESP8266:** распакуйте базовый ZIP целиком в короткую папку (например `E:\FireLamp`), затем патч меню поверх. Запустите **BUILD.cmd**, выберите параметры и дождитесь SUCCESS. Результаты — в output. Настройки: settings.ini рядом с BUILD.cmd; [описание параметров](SETTINGS_RU.md). Ограничение корневого пути старого компилятора — 80 символов, рекомендуется латиница без пробелов. Сам BUILD.cmd плату не прошивает.
+**ESP8266:** [полный комплект + один патч](#esp8266-320-единый-патч). Настройки в `settings.ini` рядом с `BUILD.cmd`; [описание параметров](SETTINGS_RU.md). Для старого компилятора используйте короткий путь (до 80 символов), желательно латиницей без пробелов.
 
 **S2 Mini:** распакуйте выбранный архив и откройте **FireLamp-<версия>-S2Mini → Portable → Start Builder.cmd**. Все инструменты находятся в Portable; Repository содержит исходники с историей. В окне настройте матрицу, GPIO, кнопку/энкодер и режим. «Собрать образ» работает без подключения платы; для записи нужен распознаваемый Windows USB CDC порт.
 
@@ -38,11 +40,11 @@
 
 ## Обновления и настройки
 
-- **ESP8266:** обновление меню распространяется небольшим патчем; заново загружать инструменты не нужно. Патч не заменяет settings.ini и расширенные макросы user_extra.h.
+- **ESP8266:** если полный комплект уже скачан, повторно загружать инструменты не нужно. Достаточно единого патча.
 - **S2 Mini:** по умолчанию «Только прошивку» сохраняет LittleFS и NVS. «Только LittleFS» умеет переносить настройки с платы; при ошибках чтения или другой разметке запись отменяется.
 - **Первая прошивка S2 Mini и переход 3.8.1 ↔ 4.2:** используйте режим «Полностью». Он стирает Flash вместе с прежними настройками. Отдельный littlefs.bin сам по себе настройки с платы не сохраняет.
 
-Варианты используют разные ветки и отдельные теги релизов. Бинарные инструменты находятся в Releases, исходники и история — в Git. При изменении библиотек или компилятора требуются и их файлы; патча меню недостаточно.
+Варианты используют разные ветки и отдельные теги релизов. Бинарные инструменты находятся в Releases, исходники и история — в Git. При изменении библиотек или компилятора требуются и их файлы.
 
 ## Проверки
 

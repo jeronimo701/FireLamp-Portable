@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "3f667fbf9250e40783204bee98a9b80a4543ea0015f30471e61b561ea88ed531",
+  "installer": "check/apply twice/undo twice/conflict rejection PASS",
+  "protected_files_unchanged": true,
+  "host_suites": 6,
+  "minute_gap_scenario": "PASS",
+  "build": "ESP8266 d1_mini 18x11 firmware + LittleFS PASS",
+  "build_sha256": {
+    "firmware.bin": "370c9df51fdac902cfcea76d4e45c46381c9a2775bd3b5c96ebebff1af51c705",
+    "littlefs.bin": "3c0b716a3f175fbc1214513d2e445baddd986db216100f9de7100d945f113da3"
+  },
+  "hardware_test": false,
+  "flashed": false
+}

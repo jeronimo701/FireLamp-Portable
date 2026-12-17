@@ -1,0 +1,7 @@
+PASS actual UI on/demo + changePower/startDemoMode/demoTimer + real TaskScheduler: 120 OFF/DEMO cycles, fade on/off, 60/300/600s, repeated positive commands retain effect/task, missing timer repaired, DEMO=0, ON then DEMO one minute later, no residual tasks
+PASS actual minute scheduler: first observed :00/:01/:02/:15/:59, one-shot and daily/all-weekdays, no per-minute duplicates, next day, repeat 2/window4, disabled/wrong weekday/future ignored, entirely skipped past minute not replayed
+PASS actual 999ms throttle + minute handler: a 1.121s gap over 19:00:00 triggers exactly once at :01, never duplicates at next minute
+PASS actual alarm+real TaskScheduler: malformed/legacy/zero inputs, 100 restart cycles, all 1/5/15-min durations, off/on and demo restoration, monotonic brightness, 30-minute counter, text, external mode exit, uint32 millis wrap
+PASS actual event dispatch + typed action + repaired dispatch: legacy mode-only; 0/1/50/100%; mode off preserves level; malformed no-op; demo unchanged
+PASS actual saveConfig round-trip: legacy/new nested JSON, quotes, apostrophes, backslash, CR/LF/tab, UTF-8; actual event handler one dispatch per observed minute
+PASS actual demoTimer + real TaskScheduler: intervals 30/60/120/255/256/300/600 seconds; no uint8 wrap

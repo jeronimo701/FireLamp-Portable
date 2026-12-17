@@ -1,0 +1,118 @@
+{
+  "name": "FireLamp ESP8266 3.2.0 events and sunrise update v4",
+  "base_commit": "7cffd8d1e3cd41b9dede0c50b5c77c671be39f55",
+  "base_overlay_sha256": "d731d52eb724fb53f52f4f24f4f09ad5862915a13604cd244060d673d2009667",
+  "files": {
+    "interface.cpp": {
+      "before": [
+        "1a22247e3bb794e8812aa12740bfb6dc14a4eed7cd576d2a9c5890533983efb5",
+        "9bf2f5a2ab583b1d9a486ca6424c85ae98f911e1b481959eef6bfbe461a42cb4",
+        "369e3ab479c1ab756b171443a6f94e4dfeaf9747accea7d707d86cd3bd03ae8d",
+        "1646210d7187c9761a30c4d798cdd97c52fc2dec179349845433a4e8d4d7c620"
+      ],
+      "after": "b62c537611c5d52bd5ac83dde7e629a418bbdae476ebdb8e2dda43fa885cdc39"
+    },
+    "actions.cpp": {
+      "before": [
+        "914b52452761472967b88f4ea0e90b1d7f18608d3f006cb5872d2502ce80e4d4",
+        "d4a8347050da0325f42363218a0f6dd8502e3ba9ba9f5ac7108739dd6fdc1995"
+      ],
+      "after": "d4a8347050da0325f42363218a0f6dd8502e3ba9ba9f5ac7108739dd6fdc1995"
+    },
+    "events.cpp": {
+      "before": [
+        "a52cbbc11839fb985826ab28c6370a27b153e685643288f8f643856cb22391fa",
+        "45a55aa2e0c56e10372daaa07cd138951352d93b1df7ff2a59503cd3f347e0c7",
+        "d316b70129bc584f414446d44ee567cf6c26c658a9e09a3f44357c2786e24963"
+      ],
+      "after": "ebd70a73fbb6281f11032c3d3078481a3df1785d7f90bf3e88291d2ccb349e17"
+    },
+    "event_brightness.h": {
+      "before": [
+        null,
+        "006a388ed60fba168c3d55877dea80a0ca2507b473f5c862a323ef0a57330ac9"
+      ],
+      "after": "006a388ed60fba168c3d55877dea80a0ca2507b473f5c862a323ef0a57330ac9"
+    },
+    "events.h": {
+      "before": [
+        "2008f13544b35cbce70abef5b08b568052058aee9a6d2940b0392e1aa7927f8b",
+        "47b415a95b24ef0410588a7e5ef217cca5f8e34e2062b71049c9aa003d4d17ba"
+      ],
+      "after": "52322973f8134904f04a957d1992401f2b69ce58b3d0ac2cdd4ef4d0d858b547"
+    },
+    "alarm.cpp": {
+      "before": [
+        "8b02c92b290077217d0373be62d1a75810c8b1204bbc10fbe8f9c0f6cc6850cc",
+        "2443e839026774cda0d5276b550218a4b530cc5bfc914e1b67ca17b73be86c7d"
+      ],
+      "after": "2443e839026774cda0d5276b550218a4b530cc5bfc914e1b67ca17b73be86c7d"
+    },
+    "alarm.h": {
+      "before": [
+        "d8d98a858ad07c56332d6de7a2ab95e593b23ad3453195c9a97f82ccb96f0bc1",
+        "fa0c3558dc1cbf58b0b5d3c7ca78bb7b9969ceb2d4fd9a1eef74bf6202a7ca91"
+      ],
+      "after": "fa0c3558dc1cbf58b0b5d3c7ca78bb7b9969ceb2d4fd9a1eef74bf6202a7ca91"
+    },
+    "lamp.cpp": {
+      "before": [
+        "bedd25ec6bd6cb0f5a45308eec20df413067bdecdaaecf29072e93a9acd1191f",
+        "bb9b4fecb7b6a4897e5dd6320edb5e97c4f41371ad1cf7c5836c1e8c316406a9"
+      ],
+      "after": "4cc986f22335c6dc331fea1c44f47e46609319a58e050b117174c22a8ccc9a4a"
+    },
+    "lamp.h": {
+      "before": [
+        "5944b8a0db3e5ab2fdf5a8a31dc8058f0fcce7d935cb63a5a48c3d474e1eb889",
+        "af23b5b2e28fb8701cd883c93994c2f1890b6c39f4bbc64e4a2a2ba6a37641fe"
+      ],
+      "after": "af23b5b2e28fb8701cd883c93994c2f1890b6c39f4bbc64e4a2a2ba6a37641fe"
+    }
+  },
+  "device_test": false,
+  "features": [
+    "explicit DEMO on/off editor",
+    "global brightness mode and percentage",
+    "escaped event message persistence",
+    "bounded sunrise durations 1..15 min",
+    "single reusable disabled alarm task",
+    "saturated dawn history counter",
+    "alarm GPIO release and power restore",
+    "configured demo interval restore; uint32 intervals",
+    "one scheduled dispatch per observed minute; no :00 dependency",
+    "positive DEMO repairs power and timer after OFF while retaining effect"
+  ],
+  "files_do_not_include_settings": true,
+  "version": 4,
+  "prepared_at": "2026-12-17T19:56:48.382870+03:00",
+  "checks": {
+    "clean_overlay_build": "PASS ESP8266 d1_mini 160 MHz, 18x11; firmware and LittleFS; no flash",
+    "profile_and_pins_unchanged": true,
+    "host_alarm": "PASS actual alarm source, real TaskScheduler/ArduinoJson, mocked hardware and simulated time",
+    "host_brightness": "PASS actual UI save case + event + typed action + dispatcher",
+    "host_persistence": "PASS actual saveConfig JSON round-trip and per-minute dispatch suppression",
+    "host_demo_timer": "PASS actual demoTimer with real TaskScheduler: 30,60,120,255,256,300,600 s",
+    "installer": "PASS base/v1/v2/v3, apply twice, undo twice, conflicts rejected, settings unchanged",
+    "host_demo_power": "PASS actual on/demo UI handlers + changePower/startDemoMode/demoTimer + real TaskScheduler, 120 cycles and ON then DEMO after 60 seconds",
+    "host_minute_scheduler": "PASS actual check_event/events_handle and actual 999ms throttle: one dispatch despite missing :00; :01/:02/:15/:59; one-shot/daily/repeat; no duplicate in minute"
+  },
+  "release_contains_firmware": false,
+  "test_build": {
+    "built_at": "2026-12-17T19:55:10.832794+03:00",
+    "firmware_size_bytes": 838864,
+    "sha256": {
+      "firmware.bin": "daecabb8a95981fc453f9370a197623f3e0bde059f1da241552487c43643107a",
+      "littlefs.bin": "95b808c457772a79e412bf1375effe52ca704a032ea3b8f5c5f5cf92f41fa00e"
+    },
+    "ram_bytes": 35904,
+    "flash_used_bytes": 834718
+  },
+  "limitations": [
+    "No physical alarm, LED, power, relay, Wi-Fi or watchdog test",
+    "MP3 and streaming paths excluded from target build and not validated",
+    "Existing broken events files cannot be automatically recovered",
+    "Existing other event-action defects are listed in EVENT_PARAMETERS_RU.md",
+    "Only observed current minute is processed; wholly missed past minutes are not replayed; backward wall-clock changes are not persistently deduplicated"
+  ]
+}

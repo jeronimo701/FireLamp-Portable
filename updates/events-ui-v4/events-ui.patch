@@ -1,0 +1,451 @@
+--- a/project/src/interface.cpp
++++ b/project/src/interface.cpp
+@@ -1,3 +1,4 @@
++#include "event_brightness.h"
+ /*
+ Copyright © 2020 Dmytro Korniienko (kDn)
+ JeeUI2 lib used under MIT License Copyright (c) 2019 Marsel Akhkamov
+@@ -1019,7 +1020,9 @@
+                 myLamp.startDemoMode(embui.paramVariant(FPSTR(TCONST_DTimer)) | DEFAULT_DEMO_TIMER);
+             break;
+         case LAMPMODE::MODE_DEMO:
+-            if(!newdemo)
++            if(newdemo)
++                myLamp.startDemoMode(embui.paramVariant(FPSTR(TCONST_DTimer)) | DEFAULT_DEMO_TIMER);
++            else
+                 myLamp.startNormalMode();
+             break;
+         default:;
+@@ -1911,8 +1914,8 @@
+     switch(event.getEvent()){
+         case EVENT_TYPE::ALARM: {
+                 DynamicJsonDocument doc(1024);
+-                doc[FPSTR(TCONST_alarmP)] = (*data)[FPSTR(TCONST_alarmP)];
+-                doc[FPSTR(TCONST_alarmT)] = (*data)[FPSTR(TCONST_alarmT)];
++                doc[FPSTR(TCONST_alarmP)] = ALARMTASK::normalizeDuration((*data)[FPSTR(TCONST_alarmP)].as<int>());
++                doc[FPSTR(TCONST_alarmT)] = ALARMTASK::normalizeDuration((*data)[FPSTR(TCONST_alarmT)].as<int>());
+                 doc[FPSTR(TCONST_msg)] = (*data)[FPSTR(TCONST_msg)];
+ 
+ #ifdef MP3PLAYER
+@@ -1921,7 +1924,6 @@
+                 doc[FPSTR(TCONST_sT)] = (*data)[FPSTR(TCONST_sT)];
+ #endif
+                 serializeJson(doc,buf);
+-                buf.replace("\"","'");
+                 event.setMessage(buf);
+                 myLamp.events.addEvent(event);
+             }
+@@ -1938,6 +1940,23 @@
+                 myLamp.events.addEvent(event);
+             }
+             break;
++        case EVENT_TYPE::DEMO:
++            // Keep the stored schema and the exact legacy 1/0 semantics.
++            event.setMessage((*data)[FPSTR(TCONST_msg)].as<String>() == "1" ? "1" : "0");
++            myLamp.events.addEvent(event);
++            break;
++        case EVENT_TYPE::SET_GLOBAL_BRIGHT: {
++            StaticJsonDocument<128> value;
++            value["enabled"]=(*data)["event_gbr_enabled"].as<int>() != 0;
++            int percent=(*data)["event_gbr_percent"].as<int>();
++            percent=constrain(percent,0,100);
++            value["brightness"]=eventBrightnessFromPercent(percent);
++            String encoded;
++            serializeJson(value,encoded);
++            event.setMessage(encoded);
++            myLamp.events.addEvent(event);
++            break;
++        }
+         default:
+             event.setMessage((*data)[FPSTR(TCONST_msg)] ? (*data)[FPSTR(TCONST_msg)] : String());
+             myLamp.events.addEvent(event);
+@@ -2035,10 +2054,13 @@
+         case EVENT_TYPE::ALARM: {
+                 DynamicJsonDocument doc(1024);
+                 String buf = cur_edit_event->getMessage();
+-                buf.replace("'","\"");
+                 DeserializationError err = deserializeJson(doc,buf);
+-                int alarmP = !err && doc.containsKey(FPSTR(TCONST_alarmP)) ? doc[FPSTR(TCONST_alarmP)].as<uint8_t>() : myLamp.getAlarmP();
+-                int alarmT = !err && doc.containsKey(FPSTR(TCONST_alarmT)) ? doc[FPSTR(TCONST_alarmT)].as<uint8_t>() : myLamp.getAlarmT();
++                if (err) {
++                    buf.replace("'","\""); // legacy event format only
++                    err = deserializeJson(doc,buf);
++                }
++                int alarmP = ALARMTASK::normalizeDuration(!err && doc.containsKey(FPSTR(TCONST_alarmP)) ? doc[FPSTR(TCONST_alarmP)].as<int>() : myLamp.getAlarmP());
++                int alarmT = ALARMTASK::normalizeDuration(!err && doc.containsKey(FPSTR(TCONST_alarmT)) ? doc[FPSTR(TCONST_alarmT)].as<int>() : myLamp.getAlarmT());
+                 String msg = !err && doc.containsKey(FPSTR(TCONST_msg)) ? doc[FPSTR(TCONST_msg)] : cur_edit_event->getMessage();
+ 
+                 interf->spacer(FPSTR(TINTF_0BA));
+@@ -2086,6 +2108,24 @@
+                 interf->json_section_end();
+             }
+             break;
++        case EVENT_TYPE::DEMO:
++            interf->select(FPSTR(TCONST_msg), String(cur_edit_event->getMessage() == "1" ? "1" : "0"), F("Действие DEMO"), false);
++            interf->option("1", F("Включить"));
++            interf->option("0", F("Выключить"));
++            interf->json_section_end();
++            break;
++        case EVENT_TYPE::SET_GLOBAL_BRIGHT: {
++            const auto value=parseEventBrightness(cur_edit_event->getMessage().c_str());
++            const uint8_t level=value.valid && value.hasLevel ? value.level : embui.paramVariant(FPSTR(TCONST_GlobBRI)).as<uint8_t>();
++            interf->select("event_gbr_enabled",String(value.valid && value.enabled ? "1" : "0"),F("Режим глобальной яркости"),false);
++            interf->option("1",F("Включить общий уровень яркости"));
++            interf->option("0",F("Выключить — использовать яркость эффектов"));
++            interf->json_section_end();
++            interf->range("event_gbr_percent",(unsigned(level)*100U+127U)/255U,0,100,1,F("Яркость, %"),false);
++            interf->comment(F("При включении будет применена указанная яркость. При выключении уровень не изменяется."));
++            if(!value.valid)interf->comment(F("Сохранённый параметр некорректен. Выберите действие и яркость заново."));
++            break;
++        }
+         default:
+             interf->text(FPSTR(TCONST_msg), cur_edit_event->getMessage(), FPSTR(TINTF_070), false);
+             break;
+@@ -3757,4 +3797,4 @@
+     String filename(FPSTR(TCONST__backup_evn_));
+     filename.concat(path);
+     myLamp.events.loadConfig(filename.c_str());
+-}+}
+--- a/project/src/actions.cpp
++++ b/project/src/actions.cpp
+@@ -76,6 +76,12 @@
+       break;
+     }
+ 
++    // The typed overload already prepared GBR. Dispatch it to set_gbrflag.
++    case ra::brt_global: {
++      if (!(*data).containsKey(FPSTR(TCONST_GBR))) return;
++      break;
++    }
++
+     // demo mode On/Off
+     case ra::demo : {
+       (*data)[FPSTR(TCONST_Demo)] = (*data)[FPSTR(TCONST_value)];   // change key name
+--- a/project/src/events.cpp
++++ b/project/src/events.cpp
+@@ -43,6 +43,7 @@
+ #include "alarm.h"
+ #include "events.h"
+ #include "actions.hpp"
++#include "event_brightness.h"
+ 
+ void EVENT_MANAGER::check_event(DEV_EVENT *event)
+ {
+@@ -50,8 +51,9 @@
+     if(event->unixtime > *TimeProcessor::now() ) return;
+ 
+     time_t _now = *(TimeProcessor::now());
+-    // точно попадает в период времени 1 минута, для однократных событий
+-    if(event->unixtime==_now)
++    // One-shot events also run on the first observed second of their minute.
++    // The UI stores :00; an observed :01 must not lose that scheduled action.
++    if(event->unixtime / 60 == _now / 60)
+     {
+         cb_func(event); // сработало событие
+         return;
+@@ -123,10 +125,12 @@
+ 
+ void EVENT_MANAGER::events_handle()
+ {
+-    // пропускаем все ненулевые секунды
+-    if(!TimeProcessor::seconds00())
+-        return;
+-
++    // Process the current observed minute once, without requiring second :00.
++    // Entirely unobserved past minutes are deliberately not replayed here.
++    const time_t currentMinute = *TimeProcessor::now() / 60;
++    if (hasHandledMinute && currentMinute == lastHandledMinute) return;
++    hasHandledMinute = true;
++    lastHandledMinute = currentMinute;
+     for(unsigned i=0;i<events->size();i++){
+         check_event((*events)[i]);
+     }
+@@ -186,8 +190,15 @@
+             next = (*events)[i];
+             LOG(printf_P, PSTR("%s{\"raw\":%u,\"ut\":%llu,\"ev\":%u,\"rp\":%u,\"sa\":%u,\"msg\":\"%s\"}"),
+                 (!firstLine?",":""), next->raw_data, (unsigned long long)next->unixtime, next->event, next->repeat, next->stopat, next->message.c_str());
+-            configFile.printf_P(PSTR("%s{\"raw\":%u,\"ut\":%llu,\"ev\":%u,\"rp\":%u,\"sa\":%u,\"msg\":\"%s\"}"),
+-                (!firstLine?",":""), next->raw_data, (unsigned long long)next->unixtime, next->event, next->repeat, next->stopat, next->message.c_str());
++            if (!firstLine) configFile.print(",");
++            // Serialize the message as a JSON string: nested JSON, quotes,
++            // newlines and backslashes must survive save/load unchanged.
++            configFile.printf_P(PSTR("{\"raw\":%u,\"ut\":%llu,\"ev\":%u,\"rp\":%u,\"sa\":%u,\"msg\":"),
++                next->raw_data, (unsigned long long)next->unixtime, next->event, next->repeat, next->stopat);
++            DynamicJsonDocument messageDoc(32 + next->message.length());
++            messageDoc.set(next->message.c_str());
++            serializeJson(messageDoc, configFile);
++            configFile.print("}");
+             firstLine=false;
+         }
+         configFile.print("]");
+@@ -276,7 +287,13 @@
+         run_action(ra::warn, &j);
+         return;
+     }
+-    case EVENT_TYPE::SET_GLOBAL_BRIGHT: { run_action(ra::brt_global, static_cast<bool>(event->getMessage().toInt())); return; }
++    case EVENT_TYPE::SET_GLOBAL_BRIGHT: {
++        const auto value=parseEventBrightness(event->getMessage().c_str());
++        if(!value.valid) return;
++        run_action(ra::brt_global,value.enabled);
++        if(value.enabled && value.hasLevel)run_action(ra::brt,int(value.level));
++        return;
++    }
+     case EVENT_TYPE::SET_WHITE_HI: action = RA_WHITE_HI; break;
+     case EVENT_TYPE::SET_WHITE_LO: action = RA_WHITE_LO; break;
+     default:;
+@@ -384,4 +401,4 @@
+         }
+     }
+     return buffer;
+-}+}
+--- /dev/null
++++ b/project/src/event_brightness.h
+@@ -0,0 +1,36 @@
++#pragma once
++#include <ArduinoJson.h>
++#include <stdlib.h>
++
++// Legacy strings are mode-only. A structured message can also set the level.
++struct EventBrightness {
++  bool valid=true;
++  bool enabled=false;
++  bool hasLevel=false;
++  uint8_t level=0;
++};
++inline EventBrightness parseEventBrightness(const char *message){
++  EventBrightness result;
++  const char *text=message ? message : "";
++  while(*text==' ' || *text=='\t' || *text=='\n' || *text=='\r')++text;
++  if(*text!='{' && *text!='['){
++    result.enabled=strtol(text,nullptr,10)!=0;
++    return result;
++  }
++  StaticJsonDocument<256> doc;
++  if(deserializeJson(doc,text) || !doc.is<JsonObject>() || !doc["enabled"].is<bool>()){
++    result.valid=false;return result;
++  }
++  result.enabled=doc["enabled"].as<bool>();
++  if(doc.containsKey("brightness")){
++    if(!doc["brightness"].is<int>() || doc["brightness"].as<int>()<0 || doc["brightness"].as<int>()>255){
++      result.valid=false;return result;
++    }
++    result.hasLevel=true;result.level=doc["brightness"].as<int>();
++  }
++  return result;
++}
++inline uint8_t eventBrightnessFromPercent(unsigned percent){
++  if(percent>100)percent=100;
++  return (percent*255U+50U)/100U;
++}
+--- a/project/src/events.h
++++ b/project/src/events.h
+@@ -122,6 +122,8 @@
+     EVENT_MANAGER(const EVENT_MANAGER&);  // noncopyable
+     EVENT_MANAGER& operator=(const EVENT_MANAGER&);  // noncopyable
+     LList<DEV_EVENT *> *events = nullptr;
++    time_t lastHandledMinute = 0;
++    bool hasHandledMinute = false;
+ 
+     void(*cb_func)(DEV_EVENT *) = nullptr; // функция обратного вызова
+ 
+@@ -150,4 +152,4 @@
+ // обработка эвентов лампы
+ void event_worker(DEV_EVENT *);
+ 
+-#endif+#endif
+--- a/project/src/alarm.cpp
++++ b/project/src/alarm.cpp
+@@ -38,17 +38,20 @@
+ #include "alarm.h"
+ 
+ void ALARMTASK::initAlarm(const char *value){
+-    String buf(value);
+-    buf.replace("'","\"");
++    String buf(value ? value : "");
+     DynamicJsonDocument doc(1024);
+-    deserializeJson(doc,buf);
+-    curAlarm.alarmP = doc.containsKey(FPSTR(TCONST_alarmP)) ? doc[FPSTR(TCONST_alarmP)] : lamp->getAlarmP();
+-    curAlarm.alarmT = doc.containsKey(FPSTR(TCONST_alarmT)) ? doc[FPSTR(TCONST_alarmT)] : lamp->getAlarmT();
++    if (deserializeJson(doc,buf)) {
++        buf.replace("'","\""); // legacy event format only
++        deserializeJson(doc,buf);
++    }
++    curAlarm.alarmP = normalizeDuration(doc[FPSTR(TCONST_alarmP)].isNull() ? lamp->getAlarmP() : doc[FPSTR(TCONST_alarmP)].as<int>());
++    curAlarm.alarmT = normalizeDuration(doc[FPSTR(TCONST_alarmT)].isNull() ? lamp->getAlarmT() : doc[FPSTR(TCONST_alarmT)].as<int>());
+     curAlarm.msg = doc.containsKey(FPSTR(TCONST_msg)) ? doc[FPSTR(TCONST_msg)] : String("");
+     curAlarm.isLimitVol = doc.containsKey(FPSTR(TCONST_lV)) ? doc[FPSTR(TCONST_lV)].as<String>()=="1" : lamp->getLampSettings().limitAlarmVolume;
+     curAlarm.isStartSnd = doc.containsKey(FPSTR(TCONST_afS)) ? doc[FPSTR(TCONST_afS)].as<String>()=="1" : true;
+     curAlarm.type = (ALARM_SOUND_TYPE)(doc.containsKey(FPSTR(TCONST_sT)) ? doc[FPSTR(TCONST_sT)].as<uint8_t>() : lamp->getLampSettings().alarmSound);
+ 
++    lamp->getLampState().dawnFlag = false;
+     lamp->setMode(LAMPMODE::MODE_ALARMCLOCK);
+     lamp->demoTimer(T_DISABLE);     // гасим Демо-таймер
+     #ifdef USE_STREAMING
+@@ -75,17 +78,32 @@
+ }
+ 
+ void ALARMTASK::startAlarm(LAMP *_lamp, const char *value){
+-    if(ALARMTASK::getInstance()){
+-        ALARMTASK::getInstance()->stopAlarm();      // отменяем предыдущий будильник
+-    }
+-    new ALARMTASK(&ts, _lamp, value);
++    if (!_lamp) return;
++    // Reuse one disabled task: this scheduler does not reap a task merely
++    // because its callback returns, and deleting it in its own callback is unsafe.
++    if (ALARMTASK::getInstance()) {
++        stopAlarm();
++        alarmTask->lamp = _lamp;
++        alarmTask->initAlarm(value);
++        alarmTask->enableDelayed();
++    } else {
++        new ALARMTASK(&ts, _lamp, value);
++    }
+ }
+ 
+ void ALARMTASK::stopAlarm(){
+-    if(!ALARMTASK::getInstance()) return;
+-    LAMP *lamp = ALARMTASK::getInstance()->lamp;
++    if (!ALARMTASK::getInstance() || !alarmTask->isEnabled()) return;
++    alarmTask->disable(); // no callback or deferred self-delete; reusable singleton
++    LAMP *lamp = alarmTask->lamp;
+ 
+     lamp->getLampState().dawnFlag = false;
++    // Restore power output to the actual lamp state; release alarm output.
++    if (lamp->fet_gpio > static_cast<int>(GPIO_NUM_NC)){
++        digitalWrite(lamp->fet_gpio, lamp->isLampOn() ? lamp->fet_ll : !lamp->fet_ll);
++    }
++    if (lamp->aux_gpio > static_cast<int>(GPIO_NUM_NC)){
++        digitalWrite(lamp->aux_gpio, !lamp->aux_ll);
++    }
+     if (lamp->getMode() != LAMPMODE::MODE_ALARMCLOCK) return;
+ 
+     lamp->setMode(lamp->getStoredMode() != LAMPMODE::MODE_ALARMCLOCK ? lamp->getStoredMode() : LAMPMODE::MODE_NORMAL); // возвращаем предыдущий режим
+@@ -100,15 +118,6 @@
+     ALARMTASK::getInstance()->curAlarm.clear(); // очистить сообщение выводимое на лампу в будильнике
+     #endif
+ 
+-    // gpio that controls FET pin
+-    if (lamp->fet_gpio > static_cast<int>(GPIO_NUM_NC)){
+-        digitalWrite(lamp->fet_gpio, lamp->fet_ll);
+-    }
+-    // gpio that controls AUX/Alarm pin
+-    if (lamp->aux_gpio > static_cast<int>(GPIO_NUM_NC)){
+-        digitalWrite(lamp->aux_gpio, lamp->aux_ll);
+-    }
+-
+     LOG(printf_P, PSTR("Отключение будильника рассвет, ONflag=%d\n"), lamp->isLampOn());
+     //lamp->brightness(lamp->getNormalizedLampBrightness());
+     lamp->setBrightness(lamp->getLampBrightness(), false, false);
+@@ -117,15 +126,15 @@
+         FastLED.clear();
+         FastLED.show();
+     } else if(lamp->getMode()==LAMPMODE::MODE_DEMO)
+-        lamp->demoTimer(T_ENABLE);     // вернуть демо-таймер
++        lamp->demoTimer(T_ENABLE, embui.paramVariant(FPSTR(TCONST_DTimer)) | DEFAULT_DEMO_TIMER); // restore configured interval
+ }
+ 
+ void ALARMTASK::alarmWorker(){
+-    if(!ALARMTASK::getInstance()) return;
+-    LAMP *lamp = ALARMTASK::getInstance()->lamp;
++    if (!ALARMTASK::getInstance() || !alarmTask->isEnabled()) return;
++    LAMP *lamp = alarmTask->lamp;
+ 
+     if (lamp->getMode() != LAMPMODE::MODE_ALARMCLOCK){
+-        lamp->getLampState().dawnFlag = false;
++        stopAlarm();
+         return;
+     }
+ 
+@@ -186,7 +195,7 @@
+         map(dawnPosition, 0, 255, 255, 170),
+         map(dawnPosition, 0, 255, 10, DAWN_BRIGHT)
+         );
+-        ALARMTASK::getInstance()->dawnCounter++; //=dawnCounter%(sizeof(dawnColorMinus)/sizeof(CHSV))+1;
++        if (alarmTask->dawnCounter < 6) ++alarmTask->dawnCounter; // saturate; only the first six steps matter
+ 
+         for (uint8_t i = sizeof(dawnColorMinus) / sizeof(CHSV) - 1; i > 0U; i--){
+             ALARMTASK::getInstance()->dawnColorMinus[i]=((ALARMTASK::getInstance()->dawnCounter > i)?ALARMTASK::getInstance()->dawnColorMinus[i-1]:ALARMTASK::getInstance()->dawnColorMinus[i]);
+@@ -200,4 +209,4 @@
+         ++cnt;
+     }
+ 
+-}+}
+--- a/project/src/alarm.h
++++ b/project/src/alarm.h
+@@ -49,7 +49,7 @@
+ private:
+     CHSV dawnColorMinus[6];                                            // цвет "рассвета"
+     uint8_t dawnCounter = 0;                                           // счётчик первых шагов будильника
+-    time_t startmillis;
++    uint32_t startmillis = 0;
+ 
+     typedef struct {
+         uint8_t alarmP;
+@@ -70,8 +70,11 @@
+     void initAlarm(const char *value = nullptr);
+ 
+ public:
++    static uint8_t normalizeDuration(int minutes) {
++        return minutes < 1 ? 1 : (minutes > 15 ? 15 : minutes);
++    }
+     ALARMTASK(Scheduler* aS, LAMP *_l, const char *value = nullptr)
+-        : Task(TASK_SECOND, TASK_FOREVER, [](){ ALARMTASK::alarmWorker(); }, aS, false, nullptr,[](){ alarmTask = nullptr;}, true)
++        : Task(TASK_SECOND, TASK_FOREVER, [](){ ALARMTASK::alarmWorker(); }, aS, false, nullptr, nullptr, false)
+     {
+         lamp = _l;
+         alarmTask = this;
+--- a/project/src/lamp.cpp
++++ b/project/src/lamp.cpp
+@@ -357,11 +357,16 @@
+ /*
+  * запускаем режим "ДЕМО"
+  */
+-void LAMP::startDemoMode(uint8_t tmout)
++void LAMP::startDemoMode(uint32_t tmout)
+ {
+   LOG(println,F("Demo mode"));
+   if(!isLampOn()) run_action(ra::on);       // "включаем" лампу
+-  if(mode == LAMPMODE::MODE_DEMO) return;   // уже и так в "демо" режиме, выходим
++  if(mode == LAMPMODE::MODE_DEMO) {
++    // OFF preserves MODE_DEMO but removes its task. Repair both power and
++    // timer on a repeated positive command without restoring/reloading effect.
++    demoTimer(T_ENABLE, tmout);
++    return;
++  }
+   
+   storedEffect = ((static_cast<EFF_ENUM>(effects.getEn()%256) == EFF_ENUM::EFF_WHITE_COLOR) ? storedEffect : effects.getEn()); // сохраняем предыдущий эффект, если только это не белая лампа
+   mode = LAMPMODE::MODE_DEMO;
+@@ -1064,7 +1069,7 @@
+  * включает/выключает режим "демо"
+  * @param SCHEDULER enable/disable/reset - вкл/выкл/сброс
+  */
+-void LAMP::demoTimer(SCHEDULER action, uint8_t tmout){
++void LAMP::demoTimer(SCHEDULER action, uint32_t tmout){
+   switch (action)
+   {
+   case SCHEDULER::T_DISABLE :
+@@ -1337,4 +1342,4 @@
+   delete runner;
+   runner = nullptr;
+   LOG(println,F("Fader aborted"));
+-}+}
+--- a/project/src/lamp.h
++++ b/project/src/lamp.h
+@@ -482,7 +482,7 @@
+     void startRGB(CRGB &val);
+     void stopRGB();
+     bool isRGB() {return mode == LAMPMODE::MODE_RGBLAMP;}
+-    void startDemoMode(uint8_t tmout = DEFAULT_DEMO_TIMER); // дефолтное значение, настраивается из UI
++    void startDemoMode(uint32_t tmout = DEFAULT_DEMO_TIMER); // дефолтное значение, настраивается из UI
+     void startNormalMode(bool forceOff=false);
+     void restoreStored();
+     void storeEffect();
+@@ -519,7 +519,7 @@
+      * включает/выключает "демо"-таймер
+      * @param SCHEDULER action - enable/disable/reset
+      */
+-    void demoTimer(SCHEDULER action, uint8_t tmout = DEFAULT_DEMO_TIMER); // дефолтное значение, настраивается из UI
++    void demoTimer(SCHEDULER action, uint32_t tmout = DEFAULT_DEMO_TIMER); // дефолтное значение, настраивается из UI
+ 
+     /*
+      * включает/выключает "эффект"-таймер

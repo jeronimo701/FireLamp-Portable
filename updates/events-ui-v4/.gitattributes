@@ -1,0 +1,2 @@
+# Keep the supplied manifest/checksum files and payload byte-for-byte.
+* -text

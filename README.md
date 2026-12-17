@@ -1,16 +1,26 @@
-<p align="center"><img src="docs/banner.png" alt="FireLamp Portable — ESP8266 и Wemos S2 Mini" width="100%"></p>
+![FireLamp Portable](docs/banner.svg)
 
 # FireLamp Portable
+
+[**Выбрать комплект и обновления**](https://github.com/jeronimo701/FireLamp-Portable/releases)
+
+[![Добавить в Obtainium](docs/add-to-obtainium.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522ru.jeronimo701.firelamp%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fjeronimo701%252FFireLamp-Portable%2522%252C%2522author%2522%253A%2522jeronimo701%2522%252C%2522name%2522%253A%2522FireLamp%2520Android%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522fallbackToOlderReleases%255C%2522%253Atrue%252C%255C%2522filterReleaseTitlesByRegEx%255C%2522%253A%255C%2522Android%255C%2522%252C%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255EFireLamp-.%252A%255C%255C%255C%255C.apk%2524%255C%2522%257D%2522%257D)
+
+Obtainium обновляет только Android-пульт, не прошивку лампы.
+
+Для автоматических обновлений установите [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest), затем нажмите кнопку выше и подтвердите добавление приложения.
 
 Переносимые комплекты сборки FireLamp для **Windows 10/11 x64**: Python, PlatformIO, ядро, компилятор и библиотеки включены. Выберите комплект по плате — прошивки **ESP8266 и ESP32-S2 не взаимозаменяемы**.
 
 ## Приложение FireLamp для Android
 
-[Скачать APK 1.1.5 и исходники Android](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/android-v1.1.5). Приложение находит FireLamp в локальной сети, поддерживает ручной ввод адреса и открывает управление с телефона. Интернет для связи с лампой не нужен. Версия 1.1.5 сохраняет подпись предыдущих сборок. GyverTwink в этот релиз не входит: поддержка проходит отдельную проверку.
+[Скачать последнюю версию Android](https://github.com/jeronimo701/FireLamp-Portable/releases?q=android-). Приложение находит FireLamp в локальной сети, поддерживает ручной ввод адреса и открывает управление с телефона. Интернет для связи с лампой не нужен. Выбирайте APK из Android-выпуска: он не является прошивкой или комплектом сборки для платы.
 
 ## ESP8266 3.2.0: единый патч
 
-**[⬇ Скачать единый патч ESP8266 3.2.0](https://github.com/jeronimo701/FireLamp-Portable/releases/download/v3.2.0-esp8266-cumulative.1/FireLamp-3.2.0-ESP8266-Cumulative-1215.zip)** · [Инструкция и состав обновления](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/v3.2.0-esp8266-cumulative.1)
+[Последние обновления ESP8266](https://github.com/jeronimo701/FireLamp-Portable/releases?q=esp8266). Полные комплекты ниже закреплены намеренно: патч не содержит компилятор, а версии для S2 Mini несовместимы с ESP8266.
+
+**[⬇ Скачать единый патч ESP8266 3.2.0](https://github.com/jeronimo701/FireLamp-Portable/releases?q=esp8266)** · [Инструкция и состав обновления](https://github.com/jeronimo701/FireLamp-Portable/releases?q=esp8266)
 
 Один ZIP заменяет отдельные патчи меню и эффектов. В нём также исправления событий, рассвета и часов и защита буферов эффектов. **Для ESP32-S2 (3.8.1 и 4.2) этот патч не подходит.**
 
@@ -27,8 +37,14 @@
 | :--- | :--- | :--- |
 | Матрица WS2812/WS2812B, настройки через меню RU/EN или settings.ini. Сборка firmware.bin и LittleFS. | ESP32-S2, 4 МБ Flash. Билдер с окном, кнопкой, энкодером и схемой подключения. 78 эффектов + «Пустота». | ESP32-S2, 4 МБ Flash. Билдер с окном, частичными обновлениями, профилями, OpenWeather, NarodMon и OmniCron. |
 | **[⬇ Полный комплект ESP8266](https://github.com/jeronimo701/FireLamp-Portable/releases/download/v3.2.0-portable.1/FireLamp_Portable_ESP8266.zip)** | **[⬇ Полный комплект S2 Mini 3.8.1](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-portable-1/FireLamp-3.8.1-S2Mini-GitHub.zip)** | **[⬇ Полный комплект S2 Mini 4.2](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-4.2-portable-1/FireLamp-4.2-S2Mini-GitHub.zip)** |
-| **[Единый патч ESP8266](https://github.com/jeronimo701/FireLamp-Portable/releases/download/v3.2.0-esp8266-cumulative.1/FireLamp-3.2.0-ESP8266-Cumulative-1215.zip)** · [Установка](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/v3.2.0-esp8266-cumulative.1) | [Инструкция и схема](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-3-8-1-portable#readme) | [Инструкция и схема](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-4-2-portable#readme) |
+| **[Единый патч ESP8266](https://github.com/jeronimo701/FireLamp-Portable/releases?q=esp8266)** · [Установка](https://github.com/jeronimo701/FireLamp-Portable/releases?q=esp8266) | [Инструкция и схема](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-3-8-1-portable#readme) | [Инструкция и схема](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-4-2-portable#readme) |
 | [Подробности](docs/ESP8266.md) · [Исходники](https://github.com/jeronimo701/FireLamp-Portable/tree/matrix20x10-esp8266) | [Релиз и отчёт](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-3.8.1-portable-1) · [Исходники](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-3-8-1-portable) | [Релиз и отчёт](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-4.2-portable-1) · [Исходники](https://github.com/jeronimo701/FireLamp-Portable/tree/codex/s2mini-4-2-portable) |
+
+## Меню сборки ESP8266
+
+![Меню параметров переносимого билдера](docs/screenshots/builder-menu.png)
+
+Реальный текстовый вывод `builder_menu.py` на демонстрационной конфигурации. Сборка для этого кадра не запускалась.
 
 ## Быстрый старт
 

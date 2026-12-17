@@ -1,0 +1,7 @@
+{
+  "id": "ru.jeronimo701.firelamp",
+  "url": "https://github.com/jeronimo701/FireLamp-Portable",
+  "author": "jeronimo701",
+  "name": "FireLamp Android",
+  "additionalSettings": "{\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"Android\",\"apkFilterRegEx\":\"^FireLamp-.*\\\\.apk$\"}"
+}

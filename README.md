@@ -8,7 +8,9 @@
 
 FireLamp 3.8.1: 78 эффектов и отдельный пункт «Пустота». Сохранены Wi-Fi, веб-интерфейс, OTA, кнопка, энкодер, часы, будильник и планировщик.
 
-## [⬇ Актуальный накопительный патч EvaGarland-15](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-3.8.1-evagarland-15)
+## [⬇ Актуальный накопительный патч EvaGarland-16](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-3.8.1-evagarland-16)
+
+EvaGarland-16 добавляет настоящий цветовой рассвет (красный → оранжевый → жёлтый) и обратный закат, включая запуск из выключенного состояния. Проверен рассвет на живой лампе; при переходе с v15 LittleFS менять не нужно.
 
 Один архив поверх базового комплекта 3.8.1: матрица/гирлянда, калибровка, исправленные эффекты и автоматизация, компактный WEB и совместимость с [FireLamp Control 1.2.18 (Android)](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/android-v1.2.18). Перед обновлением сохраните настройки; в папке патча выполните CHECK.cmd → APPLY.cmd → BUILD.cmd. Другие патчи 3.8.1 отдельно не нужны.
 

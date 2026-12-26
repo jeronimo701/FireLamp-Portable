@@ -4,9 +4,9 @@
 
 [**Выбрать комплект и обновления**](https://github.com/jeronimo701/FireLamp-Portable/releases)
 
-[![Добавить в Obtainium](docs/add-to-obtainium.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522ru.jeronimo701.firelamp.control%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fjeronimo701%252FFireLamp-Portable%2522%252C%2522author%2522%253A%2522jeronimo701%2522%252C%2522name%2522%253A%2522FireLamp%2520Android%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522fallbackToOlderReleases%255C%2522%253Atrue%252C%255C%2522filterReleaseTitlesByRegEx%255C%2522%253A%255C%2522Android%255C%2522%252C%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255EFireLamp-.%252A%255C%255C%255C%255C.apk%2524%255C%2522%257D%2522%257D)
+[![Добавить в Obtainium](docs/add-to-obtainium.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522ru.jeronimo701.firelamp.control%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fjeronimo701%252FFireLamp-Portable%2522%252C%2522author%2522%253A%2522jeronimo701%2522%252C%2522name%2522%253A%2522EvaGarland%2520(%25D1%2581%25D1%2582%25D0%25B0%25D0%25B1%25D0%25B8%25D0%25BB%25D1%258C%25D0%25BD%25D0%25B0%25D1%258F)%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522fallbackToOlderReleases%255C%2522%253Atrue%252C%255C%2522filterReleaseTitlesByRegEx%255C%2522%253A%255C%2522Android%255C%2522%252C%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255E(%253F%253AEvaGarland%257CFireLamp(%253F%253A-Control)%253F)-%255B0-9%255D%252B(%253F%253A%255C%255C%255C%255C.%255B0-9%255D%252B)%252B%255C%255C%255C%255C.apk%2524%255C%2522%257D%2522%257D)
 
-Obtainium обновляет только Android-пульт, не прошивку лампы.
+Obtainium обновляет только стабильный Android-пульт (без TEST/pre-release APK), не прошивку лампы.
 
 Для автоматических обновлений установите [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest), затем нажмите кнопку выше и подтвердите добавление приложения.
 
@@ -14,21 +14,37 @@ Obtainium обновляет только Android-пульт, не прошив�
 
 ## Приложение FireLamp для Android
 
-[**Скачать FireLamp Control 1.2.18 (Android)**](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/android-v1.2.18) · [Все Android-релизы](https://github.com/jeronimo701/FireLamp-Portable/releases?q=android-). Приложение находит FireLamp в локальной сети, поддерживает ручной ввод адреса и открывает управление с телефона. Интернет для связи с лампой не нужен. Выбирайте APK из Android-выпуска: он не является прошивкой или комплектом сборки для платы. В 1.2.18: поиск старых и новых ламп, постоянный WebSocket для открытой карточки S2, ручная правка калибровки, сохранение карт, управление без зависшего статуса. APK подписан прежним ключом FireLamp Control.
+**Стабильный Android:** [⬇ EvaGarland 1.2.19 APK](https://github.com/jeronimo701/FireLamp-Portable/releases/download/android-v1.2.19/EvaGarland-1.2.19.apk) · [релиз и исходники](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/android-v1.2.19). Установите поверх прежней стабильной сборки, подпись сохранена.
+
+**Тестовая версия (отдельная установка):** [⬇ EvaGarland 1.2.26 TEST7 APK](https://github.com/jeronimo701/FireLamp-Portable/releases/download/android-v1.2.26-test7/EvaGarland-1.2.26-TEST7.apk) · [pre-release, исходники и QA](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/android-v1.2.26-test7). Ставится рядом со стабильной версией, отдельный пакет и подпись. Автоматический перенос холста TEST7 на физическом контроллере ещё требует проверки.
+
+[Все Android-релизы](https://github.com/jeronimo701/FireLamp-Portable/releases?q=android-). Приложение находит FireLamp в локальной сети, поддерживает ручной ввод адреса и управление с телефона без интернета. APK — приложение, не прошивка лампы.
 
 ## Wemos / LOLIN S2 Mini (ESP32-S2): актуальные патчи
 
 | FireLamp 3.8.1 | FireLamp 4.2 |
 | --- | --- |
-| **[⬇ Единый патч EvaGarland-16](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-3.8.1-evagarland-16)** | [⬇ Патч стабильности 4.2](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-4.2-stability-1) |
+| **[⬇ Единый патч EvaGarland 17.6](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-evagarland-17.6/FireLamp-3.8.1-S2Mini-EvaGarland-17.6.zip)** | [⬇ Патч стабильности 4.2](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-4.2-stability-1) |
 | [Полный базовый комплект 3.8.1](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-3.8.1-portable-1) | [Полный базовый комплект 4.2](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-4.2-portable-1) |
-| BOTH: RAM 17,0%, Flash 85,3% | RAM 22,4%, Flash 82,0% |
+| Универсальный BOTH, 16×16, GPIO18, GRB | RAM 22,4%, Flash 82,0% |
+
+### EvaGarland 17.6 — готовые файлы для Wemos S2 Mini 3.8.1
+
+| Файл | Для чего |
+| --- | --- |
+| [⬇ OTA APP](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-evagarland-17.6/FireLamp-EvaGarland-17.6-WemosS2-Universal-ota.bin) | Обновление настроенной лампы; карта, настройки, LittleFS и NVS сохраняются. Выключите свет перед OTA. |
+| [⬇ Полный USB-образ](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-evagarland-17.6/FireLamp-EvaGarland-17.6-WemosS2-Universal-factory-USB.bin) | Чистая установка по USB, 0x0. **Стирает настройки и карту.** |
+| [⬇ LittleFS FACTORY](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-evagarland-17.6/FireLamp-EvaGarland-17.6-WemosS2-Universal-littlefs-FACTORY.bin) | Чистая файловая система, 0x330000. **Заменяет существующие файлы настроек; не для обычного OTA.** |
+| [⬇ Накопительный ZIP-патч](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-evagarland-17.6/FireLamp-3.8.1-S2Mini-EvaGarland-17.6.zip) | Исходники и сборщик; нужен точный полный базовый комплект 3.8.1 S2 Mini. |
+| [SHA-256](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-evagarland-17.6/SHA256SUMS-17.6.txt) · [релиз 17.6](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-3.8.1-evagarland-17.6) | Контрольные суммы, подробные изменения и проверка. |
+
+17.6: случайные параметры действуют только при включённом ДЕМО; при выключении возвращаются сохранённые значения. Добавлен подтверждаемый сброс всех параметров эффектов при выключенном свете, сохранены карта, имена, флаги и порядок. Включены 17.3–17.5: яркость калибровки 20–255 и возврат эффекта №48. Реальное APP OTA, порядок 47/48/49 и сброс всех 80 эффектов проверены; визуальный DEMO на этой версии ещё требует проверки. Полные заводские образы собраны и проверены побайтно, физически не прошивались.
 
 **3.8.1:** один накопительный ZIP заменяет все предыдущие патчи 3.8.1. Исправления стабильности, DEMO, расписания и рассвета; режимы матрицы и гирлянды с калибровкой до 500 LED, выбор режима при сборке, импорт и экспорт карты, защита эффектов от некорректных координат и переход на следующий эффект после медленного завершившегося кадра (при полном зависании остаётся watchdog). Три варианта сборки: матрица, гирлянда, оба режима. Билдер исправлен: LittleFS собирается отдельно без старых BIN; APP/Full всегда пересобираются, полная запись требует подтверждения. EvaGarland-15 добавляет настройку геометрии без перепрошивки, группы эффектов, минутный редактор расписания, обновление часов каждую секунду и корректную замену рассвета следующим режимом. Обновлён компактный тёмный веб-интерфейс, облегчён статус Android, исправлено первое включение модулей автоматизации на чистой NVS. Проверены обновление реального Wemos, сохранение карты и задач, управление из приложения на Android-эмуляторе и совместимость с двумя прежними ESP8266. Полное длительное тестирование всех эффектов на любой геометрии не заявляется. EvaGarland-16 добавляет настоящий цветовой рассвет (красный → оранжевый → жёлтый) и обратный закат, включая запуск из выключенного состояния. Проверен рассвет на живой лампе; при переходе с v15 LittleFS менять не нужно.
 
 **4.2:** отдельный патч стабильности, исправления DEMO, OmniCron, рассвета и границ буферов, ограничено ожидание HTTP-погоды. Режим гирлянды добавлен только в 3.8.1.
 
-Скачайте только соответствующий ZIP из Assets, примените к своему полному комплекту: CHECK.cmd → APPLY.cmd → BUILD.cmd (3.8.1). Пересоберите прошивку под свои параметры. Для перехода с ранних версий используйте совместимые APP и LittleFS с сохранением настроек; с EvaGarland-14 достаточно APP OTA. Перед записью сделайте резервную копию устройства. Обе версии с патчами успешно собраны PlatformIO; подробные результаты и ограничения приведены в релизах. **Патчи несовместимы между собой и не подходят для ESP8266.**
+Скачайте только соответствующий ZIP из Assets, примените к своему полному комплекту: CHECK.cmd → APPLY.cmd → BUILD.cmd (3.8.1). Пересоберите прошивку под свои параметры. Для перехода с ранних версий используйте совместимые APP и LittleFS с сохранением настроек; с совместимой актуальной EvaGarland достаточно APP OTA; для 17.6 подтверждено сохранение карты и настроек. Перед записью сделайте резервную копию устройства. Обе версии с патчами успешно собраны PlatformIO; подробные результаты и ограничения приведены в релизах. **Патчи несовместимы между собой и не подходят для ESP8266.**
 
 ## ESP8266 3.2.0: единый патч
 
@@ -86,7 +102,7 @@ Obtainium обновляет только Android-пульт, не прошив�
 
 ## Проверки
 
-Отчёты о проверках и SHA-256 приложены к каждому релизу. В документации S2 Mini сохранены сведения автора о прежних автономных сборках и первичной прошивке. Проверки при публикации отдельно отмечают создание образов, GUI и отсутствие пользовательской NVS; запись на физическую плату при публикации не выполняется. Новые режимы частичной записи аппаратно не подтверждены, работа эффектов с реальной матрицей требует проверки владельцем.
+Отчёты о проверках и SHA-256 приложены к каждому релизу. В документации S2 Mini сохранены сведения автора о прежних автономных сборках и первичной прошивке. В отчётах отдельно отмечены сборка, GUI, отсутствие пользовательской NVS и фактические проверки на оборудовании. Для EvaGarland 17.6 проверено реальное APP OTA, сброс параметров и сохранение карты/флагов; чистые заводские образы не прошивались. Работа всех эффектов на произвольной геометрии требует проверки владельцем.
 
 Для ESP8266 отдельно зафиксированы агентские сборки при доступной сети и сообщение автора об автономной сборке с меню; проверка на другом физическом ПК не проводилась. Комплекты рассчитаны на совместимые Windows 10/11 x64; точные ограничения указаны в инструкции выбранного варианта.
 

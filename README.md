@@ -28,6 +28,12 @@ Obtainium обновляет только стабильный Android-пуль�
 | [Полный базовый комплект 3.8.1](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-3.8.1-portable-1) | [Полный базовый комплект 4.2](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-4.2-portable-1) |
 | Универсальный BOTH, 16×16, GPIO18, GRB | RAM 22,4%, Flash 82,0% |
 
+### EvaGarland 17.8 — тестовый патч (pre-release)
+
+[⬇ Накопительный ZIP-патч](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-evagarland-17.8/FireLamp-3.8.1-S2Mini-EvaGarland-17.8.zip) · [⬇ OTA APP](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-evagarland-17.8/FireLamp-EvaGarland-17.8-WemosS2-Universal-ota.bin) · [SHA-256](https://github.com/jeronimo701/FireLamp-Portable/releases/download/s2mini-3.8.1-evagarland-17.8/SHA256SUMS-17.8-public.txt) · [описание pre-release](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/s2mini-3.8.1-evagarland-17.8).
+
+Исправлены сообщение о ходе сброса и защита от повторного сброса, удаление эффекта из списков и устаревший выбор. APP собран, браузерный тест с имитацией контроллера пройден; на физической лампе 17.8 ещё не проверялась. Только APP OTA и исходный патч, без заводских образов. Полный стабильный выпуск остаётся 17.6.
+
 ### EvaGarland 17.6 — готовые файлы для Wemos S2 Mini 3.8.1
 
 | Файл | Для чего |

@@ -14,9 +14,9 @@ Obtainium обновляет только стабильный Android-пуль�
 
 ## Приложение FireLamp для Android
 
-**Стабильный Android:** [⬇ EvaGarland 1.2.19 APK](https://github.com/jeronimo701/FireLamp-Portable/releases/download/android-v1.2.19/EvaGarland-1.2.19.apk) · [релиз и исходники](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/android-v1.2.19). Установите поверх прежней стабильной сборки, подпись сохранена.
+**Стабильный Android:** [⬇ EvaGarland 1.2.26 APK](https://github.com/jeronimo701/FireLamp-Portable/releases/download/android-v1.2.26/EvaGarland-1.2.26.apk) · [релиз и исходники](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/android-v1.2.26). Установите поверх прежней стабильной сборки, подпись сохранена.
 
-**Тестовая версия (отдельная установка):** [⬇ EvaGarland 1.2.26 TEST7 APK](https://github.com/jeronimo701/FireLamp-Portable/releases/download/android-v1.2.26-test7/EvaGarland-1.2.26-TEST7.apk) · [pre-release, исходники и QA](https://github.com/jeronimo701/FireLamp-Portable/releases/tag/android-v1.2.26-test7). Ставится рядом со стабильной версией, отдельный пакет и подпись. Автоматический перенос холста TEST7 на физическом контроллере ещё требует проверки.
+**Android 1.2.26:** все изменения TEST1–7 включены в стабильный APK. Автоматический перенос карты с перезапуском физического контроллера ещё требует проверки.
 
 [Все Android-релизы](https://github.com/jeronimo701/FireLamp-Portable/releases?q=android-). Приложение находит FireLamp в локальной сети, поддерживает ручной ввод адреса и управление с телефона без интернета. APK — приложение, не прошивка лампы.
 
